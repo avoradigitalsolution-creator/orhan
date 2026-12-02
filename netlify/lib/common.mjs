@@ -3,6 +3,9 @@ const env = (k, d) => process.env[k] ?? d;
 
 export const SUPABASE_URL = (env("SUPABASE_URL", "") || "").replace(/\/$/, "");
 const SERVICE_KEY = env("SUPABASE_SERVICE_ROLE_KEY", "");
+// New-format secret keys (sb_secret_...) are not JWTs: send them in the apikey header only.
+// Legacy service_role JWTs also go in Authorization.
+const SB_HEAD = () => SERVICE_KEY.startsWith("sb_") ? { apikey: SERVICE_KEY } : { apikey: SERVICE_KEY, authorization: `Bearer ${SERVICE_KEY}` };
 const CF_ENV = env("CASHFREE_ENV", "sandbox") === "production" ? "production" : "sandbox";
 export const CF_MODE = CF_ENV;
 const CF_BASE = CF_ENV === "production" ? "https://api.cashfree.com/pg" : "https://sandbox.cashfree.com/pg";
@@ -22,7 +25,7 @@ export function requireEnv(keys) {
 export async function rpc(fn, args) {
   const r = await fetch(`${SUPABASE_URL}/rest/v1/rpc/${fn}`, {
     method: "POST",
-    headers: { apikey: SERVICE_KEY, authorization: `Bearer ${SERVICE_KEY}`, "content-type": "application/json" },
+    headers: { ...SB_HEAD(), "content-type": "application/json" },
     body: JSON.stringify(args || {})
   });
   const text = await r.text();
@@ -34,7 +37,7 @@ export async function rpc(fn, args) {
 export async function rest(path, { method = "GET", body, prefer } = {}) {
   const r = await fetch(`${SUPABASE_URL}/rest/v1/${path}`, {
     method,
-    headers: { apikey: SERVICE_KEY, authorization: `Bearer ${SERVICE_KEY}`, "content-type": "application/json", ...(prefer ? { prefer } : {}) },
+    headers: { ...SB_HEAD(), "content-type": "application/json", ...(prefer ? { prefer } : {}) },
     body: body ? JSON.stringify(body) : undefined
   });
   const text = await r.text();
@@ -46,7 +49,7 @@ export async function rest(path, { method = "GET", body, prefer } = {}) {
 export async function authAdmin(path, { method = "GET", body } = {}) {
   const r = await fetch(`${SUPABASE_URL}/auth/v1/admin/${path}`, {
     method,
-    headers: { apikey: SERVICE_KEY, authorization: `Bearer ${SERVICE_KEY}`, "content-type": "application/json" },
+    headers: { ...SB_HEAD(), "content-type": "application/json" },
     body: body ? JSON.stringify(body) : undefined
   });
   const text = await r.text();

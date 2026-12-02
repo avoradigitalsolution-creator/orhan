@@ -216,6 +216,6 @@ table.tbl{width:100%;border-collapse:collapse;font-size:14px}
 }
 .badge.Pending-payment{background:#F1EEE9;color:#5F5652}
 </style>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js" integrity="sha384-0w2KAL2YHP6wKOkUDzkCDGgVvfmHnj02DHeQ6XcHOgTfFsGyonKOpShMH1x6nk9o" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.78.0/dist/umd/supabase.js" integrity="sha384-Tt46HGzoyIA4g47SoX58ZZ8st1/DlqJJfKvWuUb+YXAx4xUp8qcPsvIieYFGp8LP" crossorigin="anonymous"></script>
 <script src="config.js"></script>
 </head>
