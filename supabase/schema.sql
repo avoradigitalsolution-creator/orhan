@@ -98,6 +98,18 @@ create or replace function public.is_admin() returns boolean
 language sql stable security definer set search_path = public as
 $$ select exists (select 1 from staff where user_id = auth.uid() and active and role = 'admin') $$;
 
+-- ---------- table access for the API (rows are still filtered by the policies below) ----------
+grant usage on schema public to anon, authenticated, service_role;
+grant all on all tables in schema public to service_role;
+grant all on all sequences in schema public to service_role;
+grant select, insert, update, delete on public.staff    to authenticated;
+grant select, insert, update, delete on public.products to authenticated;
+grant select                         on public.orders   to authenticated;
+grant select                         on public.invoices to authenticated;
+grant select, insert, update, delete on public.expenses to authenticated;
+grant select, insert, update         on public.messages to authenticated;
+grant insert                         on public.messages to anon;
+
 -- ---------- row level security ----------
 alter table public.staff    enable row level security;
 alter table public.products enable row level security;
@@ -337,6 +349,9 @@ revoke all on function public.release_stale_orders()               from public, 
 revoke all on function public.create_bill(jsonb, jsonb, integer, text) from public, anon;
 revoke all on function public.set_order_status(text, text)         from public, anon;
 revoke all on function public.restock(text, integer)               from public, anon;
+grant execute on function public.is_staff()                         to anon, authenticated, service_role;
+grant execute on function public.is_admin()                         to anon, authenticated, service_role;
+grant execute on function public._hist(text)                        to service_role, authenticated;
 grant execute on function public.place_order(jsonb, jsonb, text)    to service_role;
 grant execute on function public.confirm_payment(text, text, jsonb) to service_role;
 grant execute on function public.cancel_unpaid(text, text)          to service_role;
