@@ -2,7 +2,7 @@
 # index.html is pre-built by build.py (run locally, then commit). Server code lives in netlify/functions.
 [build]
   publish = "."
-  command = ""
+  command = "echo Site is prebuilt by build.py - nothing to build"
 
 [functions]
   directory = "netlify/functions"
