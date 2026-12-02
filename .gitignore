@@ -10,3 +10,9 @@ node_modules/
 # large source photos (names with spaces are not used by the site)
 products/* *
 images/* *
+
+# local secrets / key notes — never commit
+supabase/*.txt
+creds*.txt
+*secret*
+*.key
