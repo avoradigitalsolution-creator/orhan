@@ -1,0 +1,227 @@
+<body>
+<a class="sr" href="#app">Skip to content</a>
+<div class="grain" aria-hidden="true"></div>
+
+<header class="site-head" id="siteHead">
+  <div class="ticker" aria-hidden="true"><div class="track"><span>Free express shipping across India</span><span>Four editions of parfum, 50 ml, ₹999 each</span><span>Coming soon: a fragrance for every age</span><span>Scents that stay, memories that last</span><span>Free express shipping across India</span><span>Four editions of parfum, 50 ml, ₹999 each</span><span>Coming soon: a fragrance for every age</span><span>Scents that stay, memories that last</span></div></div>
+  <div class="wrap bar">
+    <button class="menu-btn" id="menuBtn" aria-label="Open menu"><svg width="26" height="12" viewBox="0 0 26 12"><path d="M0 1h26M0 11h18" stroke="currentColor" stroke-width="1.2"/></svg></button>
+    <nav class="main" aria-label="Main">
+      <a class="link" href="#/shop" data-nav="shop">Shop</a>
+      <a class="link" href="#/" data-nav="home" data-scroll="editions">Editions</a>
+      <a class="link" href="#/coming-soon" data-nav="coming-soon">Coming soon</a>
+      <a class="link" href="#/story" data-nav="story">Our story</a>
+      <a class="link" href="#/contact" data-nav="contact">Contact</a>
+    </nav>
+    <a class="brand" href="#/" aria-label="Orhan Fragrance Moment, home"><span class="mark-drop"></span><span class="mark-word"></span></a>
+    <div class="tools">
+      <a class="link" href="#/track" data-nav="track" style="font-size:14px">Track order</a>
+      <a class="erp-pill" href="#/erp" title="Staff ERP login"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><span>ERP</span></a>
+      <button class="bag-btn" id="bagBtn" aria-label="Open bag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M5 8h14l-1 13H6L5 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span class="bag-count" id="bagCount">0</span></button>
+    </div>
+  </div>
+</header>
+
+<nav class="mobile-nav" id="mobileNav" aria-label="Mobile">
+  <button class="close" id="menuClose">Close</button>
+  <a href="#/">Home</a><a href="#/shop">Shop</a><a href="#/coming-soon">Coming soon</a><a href="#/story">Our story</a><a href="#/contact">Contact</a><a href="#/track">Track order</a><a href="#/erp">Staff ERP</a>
+</nav>
+
+<main id="app" tabindex="-1"></main>
+
+<footer class="site-foot" id="siteFoot">
+  <div class="wrap">
+    <div class="top">
+      <div><span class="mark-drop"></span><span class="mark-word"></span></div>
+      <div><h4>Shop</h4><ul><li><a href="#/product/marrakesh">Marrakesh</a></li><li><a href="#/product/atash">Atash</a></li><li><a href="#/product/raaz">Raaz</a></li><li><a href="#/product/ruby-lure">Ruby Lure</a></li></ul></div>
+      <div><h4>House</h4><ul><li><a href="#/story">Our story</a></li><li><a href="#/coming-soon">Coming soon</a></li><li><a href="#/contact">Contact</a></li><li><a href="#/track">Track an order</a></li><li><a href="#/erp">Staff ERP</a></li></ul></div>
+      <div><h4>Letters from the atelier</h4><p style="margin-bottom:14px">New editions and private previews, a few times a year.</p>
+        <form class="news" id="newsForm"><label class="sr" for="newsEmail">Email address</label><input id="newsEmail" type="email" placeholder="Your email address" required><button class="link">Subscribe</button></form></div>
+    </div>
+    <div class="bottom"><span>© <span id="yr"></span> Orhan Fragrance Moment. All rights reserved.</span><span>Prices include GST · Free shipping across India</span></div>
+  </div>
+</footer>
+
+<nav class="tabbar" id="tabbar" aria-label="Quick links">
+  <a href="#/" data-tab="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 11.5 12 4l9 7.5M5.5 10v10h13V10M10 20v-6h4v6"/></svg><span>Home</span></a>
+  <a href="#/shop" data-tab="shop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M9 3h6M10 3v4l-4.5 10.5A2.5 2.5 0 0 0 7.8 21h8.4a2.5 2.5 0 0 0 2.3-3.5L14 7V3"/><path d="M7.5 15h9"/></svg><span>Shop</span></a>
+  <a href="#/track" data-tab="track"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 6h12v11H2zM14 10h4l4 4v3h-8z"/><circle cx="6.5" cy="18" r="2"/><circle cx="17.5" cy="18" r="2"/></svg><span>Track</span></a>
+  <button id="tabBag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M5 8h14l-1 13H6L5 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span>Bag</span><i id="tabBagN" hidden>0</i></button>
+</nav>
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="Your bag" aria-hidden="true">
+  <header><h2>Your bag</h2><button class="link" id="drawerClose">Close</button></header>
+  <div class="items" id="drawerItems"></div>
+  <footer id="drawerFoot"></footer>
+</aside>
+<div class="cursor-view" id="cursorView" aria-hidden="true">View</div>
+<div class="toasts" id="toasts" role="status" aria-live="polite"></div>
+
+<!--EMBED--><script>
+"use strict";
+/* ============================================================
+   Orhan Fragrance Moment — storefront + ERP prototype
+   All data lives in this browser's localStorage. Nothing is sent anywhere.
+   Product photos: drop files into ./products/ named <id>.png|.jpg|.jpeg|.webp
+   (marrakesh, atash, raaz, ruby-lure). They replace the drawn scenes automatically.
+   ============================================================ */
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const INR=new Intl.NumberFormat("en-IN",{style:"currency",currency:"INR",maximumFractionDigits:0});
+const money=n=>INR.format(Math.round(n));
+const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const TOUCH=matchMedia("(hover: none)").matches;
+const today=()=>new Date();
+const dstr=d=>new Date(d).toLocaleDateString("en-IN",{day:"numeric",month:"short",year:"numeric"});
+const dtstr=d=>new Date(d).toLocaleString("en-IN",{day:"numeric",month:"short",hour:"numeric",minute:"2-digit"});
+const dayKey=d=>{const x=new Date(d);return x.getFullYear()+"-"+String(x.getMonth()+1).padStart(2,"0")+"-"+String(x.getDate()).padStart(2,"0")};
+let UID=0;const uid=p=>p+(++UID);
+
+/* ---------------- catalogue ---------------- */
+const CATALOGUE=[
+ {id:"marrakesh",ord:"First edition",name:"Marrakesh",cat:"private",family:"Fresh fruity",fam:"fresh",conc:"Parfum",size:"50 ml",price:999,
+  tint:"#D9AE63",bg:["#EFE2CF","#CDB18C"],
+  line:"Bright, energetic and made to be noticed.",
+  story:"A highly intense fragrance for the young and energetic, worn by anyone. It brings together a wide range of fresh, uplifting notes, a contemporary creation in which every note keeps its own charm. The opening is fresh and fruity with a musky touch that energises the wearer. The heart turns citrus and floral, and it settles into a captivating play of woody and musky notes.",
+  notes:{top:["Fresh","Fruity","Musky"],heart:["Citrus","Floral","Musky"],base:["Musky","Floral"]}},
+ {id:"atash",ord:"Second edition",name:"Atash",cat:"inspired",family:"Amber aromatic",fam:"amber",conc:"Parfum",size:"50 ml",price:999,
+  tint:"#C4672C",bg:["#2A1A17","#6A2F17"],
+  line:"Bold intensity, undeniable elegance.",
+  story:"Atash embodies bold intensity and undeniable elegance. It captures passion, power and sophistication, and sets a new standard in modern perfumery. It carries the energy of a blazing flame, balanced by an aura of refinement.",
+  notes:{top:["French clary sage","Apple","Zesty citrus","Cinnamon","Pink pepper"],heart:["Marine notes","Egyptian jasmine","Strawberry","Plum"],base:["Ambroxan","Rich amber","Mineral notes"]}},
+ {id:"raaz",ord:"Third edition",name:"Raaz",cat:"private",family:"Fruity floral",fam:"floral",conc:"Parfum",size:"50 ml",price:999,
+  tint:"#A3285E",bg:["#F2DAD3","#C98C8C"],
+  line:"A sweet secret, told in red berries.",
+  story:"Complex and intriguing, Raaz is unlike any sweet fruity fragrance you have met before, and it makes a decadent statement. Sicilian lemon, red berries and green melon open with flamboyance. A sweet, floral display of caramel, soft jasmine and rose apple follows. A fruity fragrance with the charm of youth and its quest for rosy, everlasting love. Each spritz is a shower of red flowery rain, a way to celebrate your love.",
+  notes:{top:["Raspberry","Melon","Berries"],heart:["Pink peony","Jasmine","Water lily","Passion flower"],base:["Musk","Sandalwood"]}},
+ {id:"ruby-lure",ord:"Fourth edition",name:"Ruby Lure",cat:"inspired",family:"Oriental floral",fam:"oriental",conc:"Extrait de Parfum",size:"50 ml",price:999,
+  tint:"#9C2F42",bg:["#4A1522","#1E0A10"],
+  line:"Warm, airy and crystal-sweet.",
+  story:"Ruby Lure Extrait de Parfum is an oriental floral fragrance for women and men. It is a warm, airy and gently sweet blend of spicy saffron, jasmine, cedarwood and amberwood, with an addictive, crystal-like sweetness that recalls spun sugar, balanced by a clean, woody and slightly metallic opening.",
+  notes:{top:["Bitter almond","Saffron"],heart:["Egyptian grandiflorum jasmine","Cedarwood"],base:["Ambergris","Woody notes","Musk","Ambroxan","Cashmeran"]}}
+];
+const CATEGORIES={private:"Private Blend",inspired:"Inspired"};
+const FAMILIES={fresh:"Fresh fruity",amber:"Amber aromatic",floral:"Fruity floral",oriental:"Oriental floral"};
+
+/* ---------------- drawn bottle ---------------- */
+function bottleSVG(p,{x=0,y=0,w=100,cls="sb"}={}){
+  const k=uid("b"),s=w/100;
+  return `<g class="${cls}" transform="translate(${x} ${y}) scale(${s})">
+   <defs>
+    <linearGradient id="${k}l" x1="0" x2="1"><stop offset="0" stop-color="${p.tint}" stop-opacity=".95"/><stop offset=".45" stop-color="${p.tint}" stop-opacity=".7"/><stop offset="1" stop-color="${p.tint}" stop-opacity="1"/></linearGradient>
+    <linearGradient id="${k}lv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".18"/><stop offset="1" stop-color="#000" stop-opacity=".22"/></linearGradient>
+    <linearGradient id="${k}c" x1="0" x2="1"><stop offset="0" stop-color="#050505"/><stop offset=".35" stop-color="#3a3a3a"/><stop offset=".55" stop-color="#121212"/><stop offset="1" stop-color="#000"/></linearGradient>
+    <pattern id="${k}k" width="2.2" height="3" patternUnits="userSpaceOnUse"><path d="M0 0l1.1 1.5L0 3M2.2 0l-1.1 1.5L2.2 3" stroke="#fff" stroke-opacity=".12" stroke-width=".35" fill="none"/></pattern>
+    <linearGradient id="${k}g" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".12" stop-color="#fff" stop-opacity=".08"/><stop offset=".85" stop-color="#fff" stop-opacity=".05"/><stop offset="1" stop-color="#fff" stop-opacity=".4"/></linearGradient>
+   </defs>
+   <ellipse cx="50" cy="191" rx="54" ry="6" fill="#000" opacity=".28" filter="blur(3px)"/>
+   <rect x="4" y="54" width="92" height="136" rx="11" fill="${p.tint}" opacity=".12"/>
+   <rect x="9" y="68" width="82" height="114" rx="7" fill="url(#${k}l)"/>
+   <rect x="9" y="68" width="82" height="114" rx="7" fill="url(#${k}lv)"/>
+   <rect x="9" y="68" width="82" height="5" rx="2" fill="#fff" opacity=".22"/>
+   <rect x="4" y="54" width="92" height="136" rx="11" fill="url(#${k}g)" stroke="#fff" stroke-opacity=".55" stroke-width=".8"/>
+   <rect x="5" y="176" width="90" height="13" rx="6" fill="#fff" opacity=".22"/>
+   <rect x="20" y="92" width="60" height="74" rx="1.5" fill="#111"/>
+   <rect x="22.5" y="94.5" width="55" height="69" fill="none" stroke="#B9A27A" stroke-opacity=".45" stroke-width=".4"/>
+   <text x="50" y="105" text-anchor="middle" font-family="Jost,sans-serif" font-size="4.6" letter-spacing="1.6" fill="#CDB892">ORHAN</text>
+   <text x="50" y="110.5" text-anchor="middle" font-family="Jost,sans-serif" font-size="2.3" letter-spacing=".9" fill="#CDB892" opacity=".8">FRAGRANCE MOMENT</text>
+   <text x="50" y="${p.name.length>8?136:137}" text-anchor="middle" font-family="Marcellus,serif" font-size="${p.name.length>8?7.4:9}" letter-spacing=".6" fill="#E2CFA6">${esc(p.name.toUpperCase())}</text>
+   <text x="50" y="152" text-anchor="middle" font-family="Jost,sans-serif" font-size="2.9" letter-spacing="1.1" fill="#CDB892" opacity=".85">${esc(p.conc.toUpperCase())}</text>
+   <text x="50" y="157.5" text-anchor="middle" font-family="Jost,sans-serif" font-size="2.5" letter-spacing="1" fill="#CDB892" opacity=".6">${esc(p.size.toUpperCase())}</text>
+   <rect class="shine" x="10" y="60" width="5" height="122" rx="2.5" fill="#fff" opacity=".42"/>
+   <rect x="86" y="62" width="2" height="118" rx="1" fill="#fff" opacity=".25"/>
+   <rect x="33" y="44" width="34" height="11" rx="1.5" fill="#1d1d1d"/>
+   <rect x="24" y="0" width="52" height="46" rx="4" fill="url(#${k}c)"/>
+   <rect x="24" y="0" width="52" height="46" rx="4" fill="url(#${k}k)"/>
+   <rect x="24" y="0" width="52" height="3" rx="1.5" fill="#fff" opacity=".18"/>
+   <rect x="30" y="3" width="4" height="41" fill="#fff" opacity=".1"/>
+  </g>`;
+}
+
+/* ---------------- studio scenes (stand-ins for product photography) ----------------
+   v: 0 = studio still life, 1 = close-up, 2 = ingredients */
+function sceneSVG(p,v=0,{bottle=true}={}){
+  const k=uid("s"),[c1,c2]=p.bg;
+  const vb=v===1?"62 120 176 252":v===2?"0 190 300 240":"0 0 300 430";
+  let back="",props="",front="";
+  if(p.id==="marrakesh"){
+    back=`<path d="M70 430V190c0-55 36-96 80-118 44 22 80 63 80 118v240Z" fill="#B99671" opacity=".55"/>
+      <path d="M86 430V196c0-46 30-80 64-98 34 18 64 52 64 98v234Z" fill="url(#${k}glow)"/>
+      <g opacity=".35" stroke="#8F6E4C" stroke-width=".6" fill="none">${Array.from({length:9},(_,i)=>`<path d="M${20+i*30} 40l6 8-6 8-6-8z"/>`).join("")}</g>`;
+    props=`${citrus(78,372,22,k)}${citrus(226,380,16,k)}<ellipse cx="232" cy="360" rx="9" ry="13" fill="#5B3A1F" transform="rotate(-30 232 360)"/><ellipse cx="62" cy="392" rx="8" ry="12" fill="#6B4523" transform="rotate(50 62 392)"/>
+      <path d="M40 398c30-6 60-4 90 2" stroke="#9A7B55" stroke-width=".6" fill="none" opacity=".6"/>`;
+  }else if(p.id==="atash"){
+    back=`<circle cx="150" cy="250" r="150" fill="url(#${k}glow)"/>
+      <g class="smoke" fill="none" stroke="#F3D2B4" stroke-linecap="round" opacity=".18" filter="url(#${k}blur)">
+       <path d="M120 300c-30-40 30-70 0-120s40-70 20-120" stroke-width="10"/><path d="M190 310c30-50-30-80 0-130s-30-60-10-110" stroke-width="7"/></g>
+      ${Array.from({length:22},(_,i)=>{const x=(i*53)%300,y=60+(i*97)%300,r=.6+(i%4)*.5;return `<circle cx="${x}" cy="${y}" r="${r}" fill="#FFB16B" opacity="${.3+(i%5)*.12}"/>`}).join("")}`;
+    props=`<path d="M30 430l18-60 70-6 40 10 70-14 52 14 20 56Z" fill="#141010"/><path d="M48 370l70-6 40 10 70-14 52 14" stroke="#FF9A4A" stroke-opacity=".35" fill="none"/>
+      <g fill="#7A4A2A">${[[62,356,10],[244,354,8]].map(([x,y,r])=>`<rect x="${x-r}" y="${y-2}" width="${r*2.6}" height="4" rx="2" transform="rotate(-18 ${x} ${y})"/><rect x="${x-r}" y="${y+3}" width="${r*2.6}" height="4" rx="2" transform="rotate(-14 ${x} ${y})"/>`).join("")}</g>
+      <circle cx="232" cy="342" r="5" fill="#C2402A"/><circle cx="240" cy="345" r="4" fill="#A33222"/>`;
+  }else if(p.id==="raaz"){
+    back=`<path class="drape" d="M0 0h300v120c-40 40-60 120-110 160S60 330 0 300Z" fill="#fff" opacity=".28"/>
+      <path class="drape" d="M300 40c-30 60-20 140-70 200s-120 60-150 110" stroke="#fff" stroke-opacity=".5" fill="none" stroke-width="1.2"/>
+      <circle cx="150" cy="230" r="120" fill="url(#${k}glow)"/>`;
+    props=`${petal(56,372,26,-20)}${petal(80,392,20,30)}${petal(250,386,22,140)}${petal(222,402,16,80)}${petal(36,404,14,100)}
+      ${berry(238,352,k)}${berry(254,362,k)}${berry(70,350,k)}
+      <ellipse cx="200" cy="404" rx="16" ry="11" fill="#9DBB7A" opacity=".9"/><path d="M188 404c8-5 16-5 24 0" stroke="#E8F0D6" fill="none" opacity=".7"/>`;
+  }else{
+    back=`<ellipse cx="150" cy="80" rx="140" ry="260" fill="url(#${k}glow)"/>
+      ${Array.from({length:14},(_,i)=>`<path d="M${30+i*18} 0L${60+i*14} 430" stroke="#fff" stroke-opacity=".025" stroke-width="6"/>`).join("")}`;
+    props=`${crystal(64,368,26,k)}${crystal(238,374,20,k)}${crystal(90,394,12,k)}${crystal(214,398,11,k)}
+      <g stroke="#E0592A" stroke-width="1.1" stroke-linecap="round" fill="none" opacity=".95">${[[40,404,18,-10],[48,410,14,20],[250,404,16,-30],[262,396,12,10],[150,410,10,5],[132,404,12,-40]].map(([x,y,l,a])=>`<path d="M${x} ${y}q${l/2} -4 ${l} 0" transform="rotate(${a} ${x} ${y})"/>`).join("")}</g>
+      <g fill="#E8D3B8">${[[110,396],[118,400],[186,402],[196,398]].map(([x,y])=>`<ellipse cx="${x}" cy="${y}" rx="5" ry="3" transform="rotate(25 ${x} ${y})"/>`).join("")}</g>`;
+  }
+  const plinthTop=p.id==="atash"?370:380;
+  const plinth=p.id==="atash"?"":`<rect x="-10" y="${plinthTop}" width="320" height="60" fill="url(#${k}floor)"/><path d="M-10 ${plinthTop}H310" stroke="#fff" stroke-opacity=".35"/>`;
+  front=bottle?`<g class="sb-wrap">${bottleSVG(p,{x:105,y:plinthTop-188,w:90})}</g>`:"";
+  return `<svg class="art" viewBox="${vb}" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+   <defs>
+    <linearGradient id="${k}bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></linearGradient>
+    <radialGradient id="${k}glow"><stop offset="0" stop-color="${p.id==="atash"?"#FF8A3D":"#fff"}" stop-opacity="${p.id==="atash"?.75:.6}"/><stop offset="1" stop-color="${p.id==="atash"?"#FF8A3D":"#fff"}" stop-opacity="0"/></radialGradient>
+    <linearGradient id="${k}floor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c2}"/><stop offset="1" stop-color="#000" stop-opacity=".35"/></linearGradient>
+    <linearGradient id="${k}cit" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F7C46A"/><stop offset="1" stop-color="#E08A2E"/></linearGradient>
+    <linearGradient id="${k}cry" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F06A7E"/><stop offset=".5" stop-color="#8E1730"/><stop offset="1" stop-color="#3E0814"/></linearGradient>
+    <radialGradient id="${k}ber" cx=".35" cy=".35"><stop offset="0" stop-color="#F0607A"/><stop offset="1" stop-color="#8E1730"/></radialGradient>
+    <filter id="${k}blur"><feGaussianBlur stdDeviation="6"/></filter>
+    <linearGradient id="${k}sweep" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".22"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+   </defs>
+   <rect x="-10" y="-10" width="320" height="450" fill="url(#${k}bg)"/>
+   ${back}${plinth}${props}${front}
+   <rect class="sweep" x="-160" y="-10" width="120" height="450" fill="url(#${k}sweep)" transform="skewX(-14)"/>
+  </svg>`;
+}
+function citrus(x,y,r,k){return `<g transform="translate(${x} ${y})"><circle r="${r}" fill="url(#${k}cit)"/><circle r="${r*.82}" fill="#FBE3A6"/>${Array.from({length:8},(_,i)=>`<path d="M0 0L${(Math.cos(i*Math.PI/4)*r*.78).toFixed(1)} ${(Math.sin(i*Math.PI/4)*r*.78).toFixed(1)}" stroke="#F3B85A" stroke-width="1.4"/>`).join("")}<circle r="${r*.12}" fill="#F3B85A"/></g>`}
+function petal(x,y,s,a){return `<path d="M${x} ${y}c${s*.4} ${-s*.7} ${s*1.2} ${-s*.5} ${s} ${s*.1}c${-s*.2} ${s*.5} ${-s*.8} ${s*.5} ${-s} ${-s*.1}Z" fill="#E7A2AC" transform="rotate(${a} ${x} ${y})" opacity=".92"/><path d="M${x} ${y}c${s*.3} ${-s*.2} ${s*.6} ${-s*.15} ${s*.85} 0" stroke="#fff" stroke-opacity=".45" fill="none" transform="rotate(${a} ${x} ${y})"/>`}
+function berry(x,y,k){return `<g transform="translate(${x} ${y})">${[[0,0],[5,2],[-5,2],[0,5],[3,-4],[-3,-4],[0,9]].map(([a,b])=>`<circle cx="${a}" cy="${b}" r="3.4" fill="url(#${k}ber)"/>`).join("")}</g>`}
+function crystal(x,y,s,k){return `<g transform="translate(${x} ${y})"><path d="M0 ${-s}L${s*.55} ${-s*.2}L${s*.4} ${s*.5}L${-s*.35} ${s*.55}L${-s*.6} ${-s*.15}Z" fill="url(#${k}cry)"/><path d="M0 ${-s}L${s*.05} ${s*.1}L${s*.4} ${s*.5}M${s*.05} ${s*.1}L${-s*.35} ${s*.55}M${s*.05} ${s*.1}L${-s*.6} ${-s*.15}" stroke="#fff" stroke-opacity=".35" stroke-width=".7" fill="none"/></g>`}
+
+/* product image: real photo if present in ./products, otherwise the drawn scene */
+const PHOTO_EXT=["jpg","png","jpeg","webp"];
+/* An <img> that tries each extension; if none exists it tries the `alt` photo, then removes itself
+   so the drawn placeholder underneath shows. */
+/* Share build: photos/videos are packed into the file as base64 (window.__EMBED__) and turned into
+   blob: URLs once, so the single HTML works when sent on its own. */
+const EMBEDDED=!!window.__EMBED__,EMBED={};
+if(EMBEDDED)for(const k in window.__EMBED__){const [mime,b64]=window.__EMBED__[k];const bin=atob(b64),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);EMBED[k]=URL.createObjectURL(new Blob([u],{type:mime}))}
+function imgSlot(base,alt,cls){
+  const c="photo"+(cls?" "+cls:"");
+  if(EMBEDDED){
+    if(EMBED[base])return `<img class="${c}" alt="" src="${EMBED[base]}">`;
+    if(alt&&EMBED[alt])return `<img class="${c} zoomed" alt="" src="${EMBED[alt]}">`;
+    return "";
+  }
+  return `<img class="${c}" alt="" loading="lazy" src="${base}.${PHOTO_EXT[0]}" data-ext="0" data-base="${base}"${alt?` data-alt="${alt}"`:""} onerror="photoFail(this)">`;
+}
+function videoSlot(base){
+  const src=EMBEDDED?EMBED["video:"+base]:base+".mp4";if(!src)return "";
+  return `<video class="photo vid" muted loop playsinline preload="auto" src="${src}" onerror="this.remove()"></video>`;
+}
+function photoFail(img){
+  const i=+img.dataset.ext+1;
+  if(i<PHOTO_EXT.length){img.dataset.ext=i;img.src=img.dataset.base+"."+PHOTO_EXT[i];return}
+  if(img.dataset.alt){img.dataset.base=img.dataset.alt;delete img.dataset.alt;img.dataset.ext=0;img.classList.add("zoomed");img.src=img.dataset.base+"."+PHOTO_EXT[0];return}
+  img.remove();
+}
+function photoTag(p,suffix=""){return imgSlot("products/"+p.id+suffix,suffix?"products/"+p.id:"")}
+function productArt(p,v=0){return sceneSVG(p,v)+photoTag(p,v?"-"+(v+1):"")}

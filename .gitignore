@@ -1,0 +1,12 @@
+# not deployed
+orhan-share.html
+old/
+_backup/
+_*.html
+__pycache__/
+node_modules/
+.env
+.env.*
+# large source photos (names with spaces are not used by the site)
+products/* *
+images/* *
