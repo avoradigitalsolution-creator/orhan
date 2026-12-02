@@ -4,6 +4,12 @@
   publish = "."
   command = "echo Site is prebuilt by build.py - nothing to build"
 
+# These two settings are not secret (the URL is public in config.js; CASHFREE_ENV is just
+# "sandbox"/"production"), so the secret scanner must not fail the build on them.
+# SUPABASE_SERVICE_ROLE_KEY and CASHFREE_SECRET_KEY are still scanned.
+[build.environment]
+  SECRETS_SCAN_OMIT_KEYS = "SUPABASE_URL,CASHFREE_ENV,SITE_URL"
+
 [functions]
   directory = "netlify/functions"
   node_bundler = "esbuild"
