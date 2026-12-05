@@ -16,7 +16,7 @@ window.ORHAN_CONFIG = {
     legalName: "Mohammed Ansari",
     type: "Sole proprietorship",
     address: "Kottilingal House, Vadakkekad Post, Thrissur, Kerala 679562, India",
-    email: "",
+    email: "orhanfragrance@gmail.com",
     phone: "",
     hours: "Monday to Saturday, 10 am to 7 pm",
     jurisdiction: "Thrissur, Kerala"
