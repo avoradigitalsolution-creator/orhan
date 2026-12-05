@@ -543,7 +543,7 @@ VIEWS.contact=()=>`<div class="page"><section class="wrap page-hero"><h1>Contact
       <button class="btn">Send message</button>
     </form>
     <div style="display:grid;gap:30px;font-size:17px">
-      <div><h3 style="font-size:26px;margin-bottom:8px">Customer care</h3><p style="color:var(--taupe-d);margin:0">${esc(BIZ.hours)}${BIZ.email?`<br><a class="link" href="mailto:${esc(BIZ.email)}">${esc(BIZ.email)}</a>`:""}${BIZ.phone?`<br><a class="link" href="tel:${esc(BIZ.phone.replace(/\s/g,""))}">${esc(BIZ.phone)}</a>`:""}</p></div>
+      <div><h3 style="font-size:26px;margin-bottom:8px">Customer care</h3><p style="color:var(--taupe-d);margin:0">${esc(BIZ.hours)}${BIZ.email?`<br><a class="link" href="mailto:${esc(BIZ.email)}">${esc(BIZ.email)}</a>`:""}${bizPhones().length?`<br>Call / WhatsApp:<br>${bizPhones().map(telA).join("<br>")}`:""}</p></div>
       <div><h3 style="font-size:26px;margin-bottom:8px">Registered address</h3><p style="color:var(--taupe-d);margin:0">${BIZ.legalName?esc(BIZ.legalName)+"<br>":""}${esc(BIZ.address||"India")}</p></div>
       <div><h3 style="font-size:26px;margin-bottom:8px">Order already placed?</h3><p style="color:var(--taupe-d)">See where it is with your order number.</p><a class="btn ghost sm" href="#/track">Track your order</a></div>
     </div></div></section></div>`;
@@ -632,7 +632,9 @@ VIEWS.track.mount=()=>{$("#trackForm").onsubmit=e=>{e.preventDefault();if(!valid
 const BIZ=Object.assign({brand:"Orhan Fragrance Moment",legalName:"",type:"Sole proprietorship",address:"",email:"",phone:"",hours:"Monday to Saturday, 10 am to 7 pm",jurisdiction:"Thrissur, Kerala"},CFG.business||{});
 const GST_ON=!!CFG.gstin; /* empty gstin = not GST registered: no GST is charged or shown */
 const exTax=v=>GST_ON?v/1.18:v;
-const bizContact=()=>[BIZ.email&&`Email: <a class="link" href="mailto:${esc(BIZ.email)}">${esc(BIZ.email)}</a>`,BIZ.phone&&`Phone / WhatsApp: <a class="link" href="tel:${esc(BIZ.phone.replace(/\s/g,""))}">${esc(BIZ.phone)}</a>`,BIZ.address&&`Address: ${esc(BIZ.address)}`].filter(Boolean).join("<br>");
+const telA=n=>`<a class="link" href="tel:${esc(n.replace(/\s/g,""))}">${esc(n)}</a>`;
+const bizPhones=()=>[BIZ.phone,...(BIZ.altPhones||[])].filter(Boolean);
+const bizContact=()=>[BIZ.email&&`Email: <a class="link" href="mailto:${esc(BIZ.email)}">${esc(BIZ.email)}</a>`,bizPhones().length&&`Call / WhatsApp: ${bizPhones().map(telA).join(", ")}`,BIZ.address&&`Address: ${esc(BIZ.address)}`].filter(Boolean).join("<br>");
 const bizOwner=()=>`${esc(BIZ.brand)} is a brand ${BIZ.legalName?`owned and operated by <b>${esc(BIZ.legalName)}</b> (${esc(BIZ.type)})`:"operated as a sole proprietorship"}${BIZ.address?`, ${esc(BIZ.address)}`:""}`;
 const LEGAL_UPDATED="5 December 2026";
 const LEGAL={

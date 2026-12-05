@@ -17,7 +17,8 @@ window.ORHAN_CONFIG = {
     type: "Sole proprietorship",
     address: "Kottilingal House, Vadakkekad Post, Thrissur, Kerala 679562, India",
     email: "orhanfragrance@gmail.com",
-    phone: "",
+    phone: "+91 99615 30918",          /* primary: call and WhatsApp (also printed on invoices) */
+    altPhones: ["+91 99959 11529", "+91 95670 37130"],
     hours: "Monday to Saturday, 10 am to 7 pm",
     jurisdiction: "Thrissur, Kerala"
   }
