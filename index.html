@@ -259,9 +259,18 @@ p{margin:0 0 1em}
 .marquee .track span::after{content:"";width:9px;height:14px;background:var(--taupe);-webkit-mask:var(--drop) center/contain no-repeat;mask:var(--drop) center/contain no-repeat}
 @keyframes mq{to{transform:translateX(-50%)}}
 
+/* ---------- legal pages ---------- */
+.legal-body{max-width:900px;margin-inline:auto;padding-bottom:clamp(80px,10vw,140px)}
+.legal-body h2{font-size:clamp(26px,2.6vw,34px);margin:44px 0 12px}
+.legal-body h2:first-child{margin-top:0}
+.legal-body p,.legal-body li{color:var(--taupe-d);font-size:17px;line-height:1.8}
+.legal-body ul{padding-left:1.2em;margin:0 0 1em}
+.legal-body li{margin-bottom:6px}
+.legal-body b{font-weight:500;color:var(--ink)}
+.legal-links{display:flex;flex-wrap:wrap;gap:10px;margin-top:60px;padding-top:30px;border-top:1px solid var(--line)}
 /* ---------- footer ---------- */
 .site-foot{background:var(--ink-2);color:var(--mist);padding:clamp(70px,9vw,120px) 0 36px}
-.site-foot .top{display:grid;grid-template-columns:1.3fr 1fr 1fr 1.4fr;gap:40px}
+.site-foot .top{display:grid;grid-template-columns:1.2fr 1fr 1fr 1.1fr 1.4fr;gap:40px}
 .site-foot h4{font-family:var(--body);font-size:14px;font-weight:400;color:var(--mist-2);margin-bottom:16px}
 .site-foot ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
 .site-foot a:hover{color:var(--ivory)}
@@ -948,10 +957,11 @@ table.tbl{width:100%;border-collapse:collapse;font-size:14px}
       <div><span class="mark-drop"></span><span class="mark-word"></span></div>
       <div><h4>Shop</h4><ul><li><a href="#/product/marrakesh">Marrakesh</a></li><li><a href="#/product/atash">Atash</a></li><li><a href="#/product/raaz">Raaz</a></li><li><a href="#/product/ruby-lure">Ruby Lure</a></li></ul></div>
       <div><h4>House</h4><ul><li><a href="#/story">Our story</a></li><li><a href="#/coming-soon">Coming soon</a></li><li><a href="#/contact">Contact</a></li><li><a href="#/track">Track an order</a></li><li><a href="#/erp">Staff ERP</a></li></ul></div>
+      <div><h4>Policies</h4><ul><li><a href="#/terms">Terms and conditions</a></li><li><a href="#/privacy">Privacy policy</a></li><li><a href="#/refunds">Refunds and cancellation</a></li><li><a href="#/shipping">Shipping and delivery</a></li></ul></div>
       <div><h4>Letters from the atelier</h4><p style="margin-bottom:14px">New editions and private previews, a few times a year.</p>
         <form class="news" id="newsForm"><label class="sr" for="newsEmail">Email address</label><input id="newsEmail" type="email" placeholder="Your email address" required><button class="link">Subscribe</button></form></div>
     </div>
-    <div class="bottom"><span>© <span id="yr"></span> Orhan Fragrance Moment. All rights reserved.</span><span>Prices include GST · Free shipping across India</span></div>
+    <div class="bottom"><span>© <span id="yr"></span> Orhan Fragrance Moment. All rights reserved.</span><span id="footLegal">Free shipping across India</span></div>
   </div>
 </footer>
 
@@ -1622,7 +1632,7 @@ VIEWS.product=(id)=>{
         <span class="ord"><a href="#/shop/${catOf(id)}" style="color:inherit">${esc(CATEGORIES[catOf(id)]||"")}</a> · ${esc(p.ord)} · ${esc(p.family)}</span>
         <h1>${esc(p.name)}</h1>
         <p class="fam" style="font-family:var(--display);font-size:24px;color:var(--ink);margin-bottom:26px">${esc(p.line)}</p>
-        <div class="price">${money(priceOf(id))}<small>${esc(p.conc)} · ${esc(p.size)} · GST included</small></div>
+        <div class="price">${money(priceOf(id))}<small>${esc(p.conc)} · ${esc(p.size)}${GST_ON?" · GST included":""}</small></div>
         <div class="buy-row">
           <div class="qty"><button aria-label="Decrease quantity" id="qm">−</button><output id="qv">1</output><button aria-label="Increase quantity" id="qp">+</button></div>
           <button class="btn magnetic" id="addBtn" ${st?"":"disabled"}>${st?"Add to bag":"Sold out"}</button>
@@ -1683,8 +1693,8 @@ VIEWS.contact=()=>`<div class="page"><section class="wrap page-hero"><h1>Contact
       <button class="btn">Send message</button>
     </form>
     <div style="display:grid;gap:30px;font-size:17px">
-      <div><h3 style="font-size:26px;margin-bottom:8px">Customer care</h3><p style="color:var(--taupe-d);margin:0">Monday to Saturday, 10 am to 7 pm<br>care@orhanfragrance.example<br>+91 00000 00000</p></div>
-      <div><h3 style="font-size:26px;margin-bottom:8px">Atelier</h3><p style="color:var(--taupe-d);margin:0">Address to be confirmed by Orhan<br>India</p></div>
+      <div><h3 style="font-size:26px;margin-bottom:8px">Customer care</h3><p style="color:var(--taupe-d);margin:0">${esc(BIZ.hours)}${BIZ.email?`<br><a class="link" href="mailto:${esc(BIZ.email)}">${esc(BIZ.email)}</a>`:""}${BIZ.phone?`<br><a class="link" href="tel:${esc(BIZ.phone.replace(/\s/g,""))}">${esc(BIZ.phone)}</a>`:""}</p></div>
+      <div><h3 style="font-size:26px;margin-bottom:8px">Registered address</h3><p style="color:var(--taupe-d);margin:0">${BIZ.legalName?esc(BIZ.legalName)+"<br>":""}${esc(BIZ.address||"India")}</p></div>
       <div><h3 style="font-size:26px;margin-bottom:8px">Order already placed?</h3><p style="color:var(--taupe-d)">See where it is with your order number.</p><a class="btn ghost sm" href="#/track">Track your order</a></div>
     </div></div></section></div>`;
 VIEWS.contact.mount=()=>{$("#contactForm").onsubmit=async e=>{e.preventDefault();if(!validate(e.target))return;
@@ -1714,11 +1724,12 @@ VIEWS.checkout=()=>{
       <label class="pay-opt"><input type="radio" name="pay" value="Card"><span>Credit or debit card<small>Visa, Mastercard, RuPay</small></span></label>
       <label class="pay-opt"><input type="radio" name="pay" value="COD"><span>Cash on delivery<small>Pay when your order arrives</small></span></label></div>
       <p class="muted-s" style="margin-bottom:22px">UPI and card payments open Cashfree's secure payment window.</p>
-      <button class="btn block" id="placeBtn">Place order · ${money(cartTotal())}</button></section>
+      <button class="btn block" id="placeBtn">Place order · ${money(cartTotal())}</button>
+      <p class="muted-s" style="margin-top:14px;text-align:center">By placing this order you agree to our <a class="link" href="#/terms">terms</a>, <a class="link" href="#/shipping">shipping</a> and <a class="link" href="#/refunds">refund policy</a>.</p></section>
   </form>
   <aside class="summary"><h2 style="font-size:28px;margin-bottom:12px">Order summary</h2>
     ${CART.map(x=>{const p=P(x.id);return `<div class="mini-item"><span class="thumb" style="background:linear-gradient(${p.bg[0]},${p.bg[1]})">${thumbSVG(p)}</span><span><b>${esc(p.name)}</b><small>${x.qty} × ${money(priceOf(p.id))}</small></span><span>${money(priceOf(p.id)*x.qty)}</span></div>`}).join("")}
-    <div style="margin-top:14px"><div class="sum-line"><span>Subtotal</span><span>${money(cartTotal())}</span></div><div class="sum-line"><span>Shipping</span><span>Free</span></div><div class="sum-line"><span>GST (included)</span><span>${money(cartTotal()-cartTotal()/1.18)}</span></div>
+    <div style="margin-top:14px"><div class="sum-line"><span>Subtotal</span><span>${money(cartTotal())}</span></div><div class="sum-line"><span>Shipping</span><span>Free</span></div>${GST_ON?`<div class="sum-line"><span>GST (included)</span><span>${money(cartTotal()-cartTotal()/1.18)}</span></div>`:""}
     <div class="sum-line total"><span>Total</span><span>${money(cartTotal())}</span></div></div></aside></div></section></div>`;
 };
 VIEWS.checkout.mount=()=>{const f=$("#coForm");if(!f)return;f.onsubmit=async e=>{e.preventDefault();if(!validate(f))return;
@@ -1766,6 +1777,53 @@ VIEWS.track=(id,missing)=>`<div class="page"><section class="wrap page-hero" sty
   ${missing?`<p style="color:var(--bad);margin-top:16px">We couldn't find order ${esc(id)} with that mobile number. Check both and try again.</p>`:""}</section></div>`;
 VIEWS.track.mount=()=>{$("#trackForm").onsubmit=e=>{e.preventDefault();if(!validate(e.target))return;const v=$("#tid").value.trim().toUpperCase(),ph=$("#tph").value.trim();
   if(v){sessionStorage.setItem("orhan.trackPhone",ph);const m=myOrders();if(m[v]&&m[v]!==ph){delete m[v];try{localStorage.setItem(MYORD_KEY,JSON.stringify(m))}catch(err){}}location.hash="#/order/"+v}}};
+/* ---------------- legal pages (needed for payment gateway approval) ----------------
+   Business details come from config.js (business: {...}) so they can be changed without a rebuild. */
+const BIZ=Object.assign({brand:"Orhan Fragrance Moment",legalName:"",type:"Sole proprietorship",address:"",email:"",phone:"",hours:"Monday to Saturday, 10 am to 7 pm",jurisdiction:"Thrissur, Kerala"},CFG.business||{});
+const GST_ON=!!CFG.gstin; /* empty gstin = not GST registered: no GST is charged or shown */
+const exTax=v=>GST_ON?v/1.18:v;
+const bizContact=()=>[BIZ.email&&`Email: <a class="link" href="mailto:${esc(BIZ.email)}">${esc(BIZ.email)}</a>`,BIZ.phone&&`Phone / WhatsApp: <a class="link" href="tel:${esc(BIZ.phone.replace(/\s/g,""))}">${esc(BIZ.phone)}</a>`,BIZ.address&&`Address: ${esc(BIZ.address)}`].filter(Boolean).join("<br>");
+const bizOwner=()=>`${esc(BIZ.brand)} is a brand ${BIZ.legalName?`owned and operated by <b>${esc(BIZ.legalName)}</b> (${esc(BIZ.type)})`:"operated as a sole proprietorship"}${BIZ.address?`, ${esc(BIZ.address)}`:""}`;
+const LEGAL_UPDATED="5 December 2026";
+const LEGAL={
+ terms:{title:"Terms and conditions",intro:"These terms apply to every purchase made on this website.",body:()=>`
+  <h2>About us</h2><p>${bizOwner()}. In these terms “we”, “us” and “Orhan” mean ${esc(BIZ.legalName||BIZ.brand)}, and “you” means the person using the website or placing an order.</p>
+  <h2>Using this website</h2><p>By browsing this website or placing an order you agree to these terms, our <a class="link" href="#/privacy">privacy policy</a>, <a class="link" href="#/shipping">shipping policy</a> and <a class="link" href="#/refunds">refund and cancellation policy</a>. You must be 18 or older, or have a parent's or guardian's consent, to place an order.</p>
+  <h2>Products</h2><p>We sell perfumes (eau de parfum and extrait) made in small batches. We describe each product and its notes as accurately as we can. Fragrance is personal and can smell slightly different on different skin, and bottle colours on screen may vary a little from the real product. Our perfumes are for external use only. Do a patch test if you have sensitive skin, and stop using a product if it causes irritation.</p>
+  <h2>Prices and payment</h2><p>All prices are in Indian Rupees (₹) and are the final price you pay. ${GST_ON?`Prices include GST (GSTIN ${esc(CFG.gstin)}).`:"We are not registered under GST, so no GST is charged or added to any order."} Shipping within India is free. We may change prices at any time, but the price shown when you place your order is the price you pay.</p>
+  <p>You can pay online by UPI, debit or credit card, net banking or wallet through our payment partner <b>Cashfree Payments</b>, or by cash on delivery where available. Online payments are processed on Cashfree's secure pages; we never see or store your card, UPI PIN or bank login details.</p>
+  <h2>Orders</h2><p>Your order is confirmed when you receive an order number on screen. For online payment, the order is confirmed only after the payment succeeds. We may cancel an order if a product is out of stock, the price shown was clearly wrong, the address cannot be served, or we suspect fraud. If we cancel an order you have paid for, we refund the full amount as described in our <a class="link" href="#/refunds">refund policy</a>.</p>
+  <h2>Delivery, returns and refunds</h2><p>Delivery is covered by our <a class="link" href="#/shipping">shipping policy</a>. Cancellations, replacements and refunds are covered by our <a class="link" href="#/refunds">refund and cancellation policy</a>.</p>
+  <h2>Intellectual property</h2><p>The Orhan name, logo, bottle designs, photographs and text on this website belong to us. You may not copy or use them commercially without our written permission.</p>
+  <h2>Limitation of liability</h2><p>To the extent the law allows, our liability for any order is limited to the amount you paid for it. We are not responsible for delays or failures caused by events outside our control, such as courier disruptions, natural events or network outages.</p>
+  <h2>Governing law</h2><p>These terms are governed by the laws of India. Any dispute is subject to the courts at ${esc(BIZ.jurisdiction)}.</p>
+  <h2>Changes</h2><p>We may update these terms. The version on this page at the time of your order applies to that order.</p>`},
+ privacy:{title:"Privacy policy",intro:"How we collect, use and protect your personal information.",body:()=>`
+  <h2>Who we are</h2><p>${bizOwner()}. This policy explains what we do with the information you give us on this website.</p>
+  <h2>What we collect</h2><ul><li><b>Order details:</b> your name, mobile number, email address and delivery address.</li><li><b>Messages:</b> what you write to us through the contact form.</li><li><b>Payment status:</b> for online payments, Cashfree tells us whether a payment succeeded, its reference number and the method used (for example UPI or card). We never receive your card number, CVV, UPI PIN or bank password.</li><li><b>On your device:</b> your shopping bag and recent order numbers are saved in your browser's local storage so they survive a page reload. We do not use advertising or tracking cookies.</li></ul>
+  <h2>How we use it</h2><p>Only to process and deliver your order, to send updates about it, to answer your messages, to handle returns and refunds, and to keep the accounts and records the law requires. We do not sell or rent your information, and we do not send marketing messages unless you subscribe.</p>
+  <h2>Who we share it with</h2><ul><li><b>Cashfree Payments</b>, to process online payments.</li><li><b>Courier partners</b>, who receive your name, phone number and address to deliver your order.</li><li><b>Our hosting and database providers</b> (Netlify and Supabase), who store the data for us securely.</li><li>Government authorities, only when the law requires it.</li></ul>
+  <h2>How we protect it</h2><p>The website uses HTTPS encryption. Order data is stored in a secured database that only our authorised staff can open, using individual logins.</p>
+  <h2>How long we keep it</h2><p>We keep order records for as long as the law requires for accounting and tax purposes (generally 8 years), and contact messages for up to 2 years.</p>
+  <h2>Your rights</h2><p>You can ask us to show, correct or delete your personal information, except where we must keep it by law. Write to us using the details below.</p>
+  <h2>Grievance officer</h2><p>${esc(BIZ.legalName||BIZ.brand)}<br>${bizContact()}<br>We reply within 7 working days.</p>`},
+ refunds:{title:"Refund and cancellation policy",intro:"Our perfumes are personal-care products, so we follow these rules for cancellations, replacements and refunds.",body:()=>`
+  <h2>Cancelling an order</h2><ul><li><b>Before dispatch:</b> you can cancel any order free of charge. Contact us with your order number and mobile number. If you paid online, we refund the full amount.</li><li><b>After dispatch:</b> the order can no longer be cancelled. For cash on delivery orders, you may refuse the parcel at delivery.</li><li><b>Unpaid online orders:</b> if an online payment is not completed within 30 minutes, the order is cancelled automatically and nothing is charged.</li></ul>
+  <h2>Returns</h2><p>For hygiene reasons we cannot accept returns of perfumes that have been opened, sprayed or had their seal removed, or returns because you did not like the scent.</p>
+  <h2>Damaged, leaking or wrong items</h2><p>If your parcel arrives damaged, the bottle is leaking or broken, or you received the wrong product, tell us within <b>48 hours of delivery</b> with your order number and photos or an unboxing video. After checking, we will send a <b>free replacement</b>, or a <b>full refund</b> if a replacement is not available. You do not pay for the return shipping.</p>
+  <h2>How refunds are paid</h2><ul><li><b>Online payments:</b> refunded to the same UPI, card, bank account or wallet you paid with.</li><li><b>Cash on delivery:</b> refunded by UPI or bank transfer to an account you give us.</li><li>We start an approved refund within <b>2 working days</b>. The money normally reaches your account within <b>5 to 7 working days</b>, depending on your bank.</li><li>If a payment was deducted but your order was not confirmed, the amount is refunded automatically within 5 to 7 working days.</li></ul>
+  <h2>Contact for cancellations and refunds</h2><p>${bizContact()}<br>${esc(BIZ.hours)}</p>`},
+ shipping:{title:"Shipping and delivery policy",intro:"Free shipping on every order across India.",body:()=>`
+  <h2>Where we deliver</h2><p>We deliver to addresses across India through trusted courier partners. We do not ship outside India at present.</p>
+  <h2>Shipping charges</h2><p>Shipping is <b>free</b> on all orders. No extra delivery charge is added at checkout.</p>
+  <h2>Delivery time</h2><ul><li>Orders are packed and dispatched within <b>1 to 2 working days</b> of confirmation (payment success for online orders).</li><li>Delivery normally takes <b>3 to 7 working days</b> after dispatch, depending on your location. Remote areas may take longer.</li><li>Orders are not dispatched on Sundays and public holidays.</li></ul>
+  <h2>Tracking your order</h2><p>You can see the status of your order at any time on the <a class="link" href="#/track">Track order</a> page using your order number and mobile number. Once shipped, we share the courier tracking details by SMS, WhatsApp or email.</p>
+  <h2>Delivery problems</h2><p>Please check that your address, PIN code and mobile number are correct when ordering. If a parcel is returned because the address was wrong or nobody was available after repeated attempts, we will contact you to arrange re-delivery. If your parcel arrives damaged, see our <a class="link" href="#/refunds">refund and cancellation policy</a>.</p>
+  <h2>Contact</h2><p>${bizContact()}<br>${esc(BIZ.hours)}</p>`}
+};
+const legalView=k=>()=>{const L=LEGAL[k];return `<div class="page legal"><section class="wrap page-hero" style="max-width:900px;margin-inline:auto"><h1>${L.title}</h1><p>${L.intro}</p><p class="muted-s" style="margin-top:10px">Last updated ${LEGAL_UPDATED}</p></section>
+  <section class="wrap legal-body">${L.body()}<nav class="legal-links">${Object.keys(LEGAL).filter(x=>x!==k).map(x=>`<a class="btn ghost sm" href="#/${x}">${LEGAL[x].title}</a>`).join("")}</nav></section></div>`};
+VIEWS.terms=legalView("terms");VIEWS.privacy=legalView("privacy");VIEWS.refunds=legalView("refunds");VIEWS.shipping=legalView("shipping");
 VIEWS.notfound=()=>`<div class="page"><section class="wrap page-hero"><h1>Page not found</h1><p>This page doesn't exist. Head back to the collection.</p><a class="btn" href="#/shop" style="margin-top:30px">Go to the shop</a></section></div>`;
 
 /* ================= ERP ================= */
@@ -1900,12 +1958,12 @@ VIEWS.erp_billing_new=()=>erpShell("billing","New bill","Counter sale. Stock upd
 VIEWS.erp_billing_new.mount=r=>{
   BILL={items:[],customer:{name:"",phone:""},discount:0,payment:"Cash"};
   const draw=()=>{const sub=sum(BILL.items,x=>x.qty*x.price),disc=Math.min(sub,Math.max(0,+BILL.discount||0)),tot=sub-disc;
-    $("#billPanel").innerHTML=`<h2>Bill</h2><p class="hint">Prices include 18% GST.</p>
+    $("#billPanel").innerHTML=`<h2>Bill</h2><p class="hint">${GST_ON?"Prices include 18% GST.":"Not GST registered: no GST is charged."}</p>
      <div class="row2"><div class="field"><label for="bn">Customer name</label><input id="bn" value="${esc(BILL.customer.name)}" placeholder="Walk-in customer"></div><div class="field"><label for="bp">Mobile</label><input id="bp" value="${esc(BILL.customer.phone)}" inputmode="numeric"></div></div>
      ${BILL.items.length?`<table class="tbl"><thead><tr><th>Item</th><th>Qty</th><th class="num">Amount</th><th></th></tr></thead><tbody>${BILL.items.map((x,i)=>`<tr><td>${esc(x.name)}<div class="muted-s">${money(x.price)}</div></td><td style="width:110px"><div class="qty sm"><button data-bq="${i}" data-d="-1" aria-label="Decrease">−</button><output>${x.qty}</output><button data-bq="${i}" data-d="1" aria-label="Increase">+</button></div></td><td class="num">${money(x.qty*x.price)}</td><td><button class="remove" data-brm="${i}">Remove</button></td></tr>`).join("")}</tbody></table>`:`<p class="muted-s" style="padding:30px 0;text-align:center;border:1px dashed var(--line);border-radius:8px">No items yet. Add a product from the left.</p>`}
      <div class="row2" style="margin-top:16px"><div class="field"><label for="bd">Discount (₹)</label><input id="bd" type="number" min="0" value="${BILL.discount||""}"></div>
      <div class="field"><label for="bpm">Payment</label><select id="bpm">${["Cash","UPI","Card"].map(m=>`<option ${m===BILL.payment?"selected":""}>${m}</option>`).join("")}</select></div></div>
-     <div class="inv-tot" style="max-width:none"><div class="sum-line"><span>Subtotal</span><span>${money(sub)}</span></div><div class="sum-line"><span>Discount</span><span>− ${money(disc)}</span></div><div class="sum-line"><span>GST included</span><span>${money(tot-tot/1.18)}</span></div><div class="sum-line total"><span>Total</span><span>${money(tot)}</span></div></div>
+     <div class="inv-tot" style="max-width:none"><div class="sum-line"><span>Subtotal</span><span>${money(sub)}</span></div><div class="sum-line"><span>Discount</span><span>− ${money(disc)}</span></div>${GST_ON?`<div class="sum-line"><span>GST included</span><span>${money(tot-tot/1.18)}</span></div>`:""}<div class="sum-line total"><span>Total</span><span>${money(tot)}</span></div></div>
      <button class="btn block" id="bsave" style="margin-top:16px" ${BILL.items.length?"":"disabled"}>Save and print bill</button>`;
     $("#bn").oninput=e=>BILL.customer.name=e.target.value;$("#bp").oninput=e=>BILL.customer.phone=e.target.value;
     $("#bd").onchange=e=>{BILL.discount=+e.target.value||0;draw()};$("#bpm").onchange=e=>BILL.payment=e.target.value;
@@ -1923,11 +1981,11 @@ VIEWS.erp_billing_new.mount=r=>{
 VIEWS.erp_invoice=(no)=>{const i=DB.invoices.find(x=>x.no===no);if(!i)return erpShell("billing","Invoice not found","","",`<p>No invoice ${esc(no)}. <a class="link" href="#/erp/billing">Back to billing</a></p>`);
   const sub=sum(i.items,x=>x.qty*x.price);
   return erpShell("billing","Invoice "+i.no,i.void?"Voided: the linked order was cancelled.":"",`<a class="btn ghost" href="#/erp/billing">Back</a><button class="btn" onclick="print()">Print</button>`,`
-  <div class="inv-paper"><div class="inv-head"><div><span class="mark-word"></span><p class="muted-s" style="margin:6px 0 0">${esc(CFG.invoiceLine||"Orhan Fragrance Moment · GSTIN to be added")}</p></div><div style="text-align:right"><h2 style="font-size:26px">Tax invoice</h2><p class="muted-s" style="margin:4px 0 0">${i.no}<br>${dtstr(i.date)}</p></div></div>
+  <div class="inv-paper"><div class="inv-head"><div><span class="mark-word"></span><p class="muted-s" style="margin:6px 0 0">${esc(CFG.invoiceLine||BIZ.brand)}${BIZ.phone?`<br>${esc(BIZ.phone)}`:""}${GST_ON?`<br>GSTIN ${esc(CFG.gstin)}`:""}</p></div><div style="text-align:right"><h2 style="font-size:26px">${GST_ON?"Tax invoice":"Invoice"}</h2><p class="muted-s" style="margin:4px 0 0">${i.no}<br>${dtstr(i.date)}</p></div></div>
    <div class="inv-meta"><div><h4>Billed to</h4>${esc(i.customer.name)}<br>${esc(i.customer.phone||"")}</div><div><h4>Details</h4>${i.channel} sale · ${i.payment}${i.orderId?`<br>Order <a class="rowlink" href="#/erp/order/${i.orderId}">${i.orderId}</a>`:""}</div></div>
    <table class="tbl"><thead><tr><th>Item</th><th class="num">Qty</th><th class="num">Rate</th><th class="num">Amount</th></tr></thead><tbody>${i.items.map(x=>`<tr><td>${esc(x.name)} parfum, 50 ml</td><td class="num">${x.qty}</td><td class="num">${money(x.price)}</td><td class="num">${money(x.qty*x.price)}</td></tr>`).join("")}</tbody></table>
    <div class="inv-tot"><div class="sum-line"><span>Subtotal</span><span>${money(sub)}</span></div>${i.discount?`<div class="sum-line"><span>Discount</span><span>− ${money(i.discount)}</span></div>`:""}
-   <div class="sum-line"><span>Taxable value</span><span>${money(i.total/1.18)}</span></div><div class="sum-line"><span>CGST 9%</span><span>${money(i.total/1.18*.09)}</span></div><div class="sum-line"><span>SGST 9%</span><span>${money(i.total/1.18*.09)}</span></div>
+   ${GST_ON?`<div class="sum-line"><span>Taxable value</span><span>${money(i.total/1.18)}</span></div><div class="sum-line"><span>CGST 9%</span><span>${money(i.total/1.18*.09)}</span></div><div class="sum-line"><span>SGST 9%</span><span>${money(i.total/1.18*.09)}</span></div>`:""}
    <div class="sum-line total"><span>Total</span><span>${money(i.total)}</span></div></div>
    <p class="muted-s" style="margin-top:30px">Thank you for choosing Orhan. Scents that stay, memories that last.</p></div>`)};
 VIEWS.erp_invoice.mount=()=>{if(location.hash.includes("print=1"))setTimeout(()=>print(),400)};
@@ -2039,24 +2097,24 @@ VIEWS.erp_reports.mount=r=>{
     $("#rf").value=dayKey(from);$("#rt").value=dayKey(to);draw()};
   const draw=()=>{
     const inv=liveInv().filter(i=>inRange(i.date,from,to)),ex=DB.expenses.filter(e=>inRange(e.date,from,to));
-    const rev=sum(inv,i=>i.total),cg=sum(inv,cogs),gst=rev-rev/1.18,exp=sum(ex,e=>e.amount),net=rev/1.18-cg-exp;
-    const prodRows=DB.products.map(p=>{const lines=inv.flatMap(i=>i.items.filter(x=>x.id===p.id));const units=sum(lines,x=>x.qty),rv=sum(lines,x=>x.qty*x.price);return {p,units,rv,margin:rv/1.18-units*p.cost}}).sort((a,b)=>b.rv-a.rv);
+    const rev=sum(inv,i=>i.total),cg=sum(inv,cogs),gst=rev-exTax(rev),exp=sum(ex,e=>e.amount),net=exTax(rev)-cg-exp;
+    const prodRows=DB.products.map(p=>{const lines=inv.flatMap(i=>i.items.filter(x=>x.id===p.id));const units=sum(lines,x=>x.qty),rv=sum(lines,x=>x.qty*x.price);return {p,units,rv,margin:exTax(rv)-units*p.cost}}).sort((a,b)=>b.rv-a.rv);
     const ch=["Counter","Online"].map(c=>({l:c,v:sum(inv.filter(i=>i.channel===c),i=>i.total)}));
     const pay=[...new Set(["Cash","UPI","Card","COD",...inv.map(i=>i.payment)])].map(c=>({l:c,v:sum(inv.filter(i=>i.payment===c),i=>i.total)})).filter(x=>x.v);
     const days=Math.round((to-from)/864e5)+1;
     const series=days<=92?dailySeries(from,to,inv):(()=>{const out=[];let d=new Date(from.getFullYear(),from.getMonth(),1);while(d<=to){const e=new Date(d.getFullYear(),d.getMonth()+1,0,23,59);out.push({l:d.toLocaleDateString("en-IN",{month:"short"}),v:sum(inv.filter(i=>inRange(i.date,d,e)),i=>i.total)});d=new Date(d.getFullYear(),d.getMonth()+1,1)}return out})();
     $("#rbody").innerHTML=`
-     <div class="kpis"><div class="kpi"><div class="lbl">Revenue (incl. GST)</div><div class="val">${money(rev)}</div><div class="delta">${inv.length} invoices · avg ${money(inv.length?rev/inv.length:0)}</div></div>
-      <div class="kpi"><div class="lbl">GST collected</div><div class="val">${money(gst)}</div><div class="delta">CGST ${money(gst/2)} · SGST ${money(gst/2)}</div></div>
+     <div class="kpis"><div class="kpi"><div class="lbl">Revenue${GST_ON?" (incl. GST)":""}</div><div class="val">${money(rev)}</div><div class="delta">${inv.length} invoices · avg ${money(inv.length?rev/inv.length:0)}</div></div>
+      ${GST_ON?`<div class="kpi"><div class="lbl">GST collected</div><div class="val">${money(gst)}</div><div class="delta">CGST ${money(gst/2)} · SGST ${money(gst/2)}</div></div>`:`<div class="kpi"><div class="lbl">Cost of goods</div><div class="val">${money(cg)}</div><div class="delta">Not GST registered</div></div>`}
       <div class="kpi"><div class="lbl">Expenses</div><div class="val">${money(exp)}</div><div class="delta">Cost of goods ${money(cg)}</div></div>
-      <div class="kpi"><div class="lbl">Net profit</div><div class="val" style="color:${net<0?"var(--bad)":"inherit"}">${money(net)}</div><div class="delta">Revenue after GST, cost of goods and expenses</div></div></div>
+      <div class="kpi"><div class="lbl">Net profit</div><div class="val" style="color:${net<0?"var(--bad)":"inherit"}">${money(net)}</div><div class="delta">Revenue${GST_ON?" after GST,":" after"} cost of goods and expenses</div></div></div>
      <div class="panel" style="margin-bottom:16px"><h2>Revenue over the period</h2><p class="hint">${dstr(from)} to ${dstr(to)}</p>${lineChart(series)}</div>
      <div class="grid-2e"><div class="panel"><h2>Sales by channel</h2><p class="hint">Counter billing vs. website orders.</p>${barList(ch)}<h2 style="margin-top:26px">Sales by payment method</h2><p class="hint">Share of revenue.</p>${barList(pay)}</div>
       <div class="panel"><h2>Expenses by category</h2><p class="hint">${ex.length} entries.</p>${barList(EXP_CATS.map(c=>({l:c,v:sum(ex.filter(e=>e.category===c),e=>e.amount)})).filter(x=>x.v).sort((a,b)=>b.v-a.v))||""}</div></div>
-     <div class="panel" style="margin-bottom:16px"><h2>Product performance</h2><p class="hint">Margin is revenue before GST minus cost of goods.</p><div class="tbl-wrap"><table class="tbl"><thead><tr><th>Product</th><th class="num">Units</th><th class="num">Revenue</th><th class="num">Gross margin</th><th class="num">Stock left</th></tr></thead><tbody>
+     <div class="panel" style="margin-bottom:16px"><h2>Product performance</h2><p class="hint">Margin is revenue${GST_ON?" before GST":""} minus cost of goods.</p><div class="tbl-wrap"><table class="tbl"><thead><tr><th>Product</th><th class="num">Units</th><th class="num">Revenue</th><th class="num">Gross margin</th><th class="num">Stock left</th></tr></thead><tbody>
       ${prodRows.map(x=>`<tr><td>${esc(x.p.name)}</td><td class="num">${x.units}</td><td class="num">${money(x.rv)}</td><td class="num">${money(x.margin)}</td><td class="num">${x.p.stock}</td></tr>`).join("")}</tbody></table></div></div>
      <div class="panel"><h2>Profit and loss</h2><p class="hint">Summary for the selected period.</p><table class="tbl"><tbody>
-      <tr><td>Gross sales</td><td class="num">${money(rev)}</td></tr><tr><td>Less GST</td><td class="num">− ${money(gst)}</td></tr><tr><td>Net sales</td><td class="num">${money(rev-gst)}</td></tr>
+      <tr><td>Gross sales</td><td class="num">${money(rev)}</td></tr>${GST_ON?`<tr><td>Less GST</td><td class="num">− ${money(gst)}</td></tr><tr><td>Net sales</td><td class="num">${money(rev-gst)}</td></tr>`:""}
       <tr><td>Less cost of goods</td><td class="num">− ${money(cg)}</td></tr><tr><td>Gross profit</td><td class="num">${money(rev-gst-cg)}</td></tr>
       ${EXP_CATS.map(c=>{const v=sum(ex.filter(e=>e.category===c),e=>e.amount);return v?`<tr><td class="muted-s" style="padding-left:24px">${c}</td><td class="num">− ${money(v)}</td></tr>`:""}).join("")}
       <tr><td><b style="font-weight:500">Net profit</b></td><td class="num"><b style="font-weight:500">${money(net)}</b></td></tr></tbody></table></div>`;
@@ -2130,7 +2188,7 @@ function route(){
       const v=VIEWS[key]||VIEWS.erp_dashboard;html=v(arg);mount=(r,a)=>{erpMountCommon();v.mount&&v.mount(r,a)}}
   }else{
     const name=parts[0]||"home";arg=parts[1];
-    const SITE=["home","shop","product","story","contact","checkout","order","track","coming-soon"];
+    const SITE=["home","shop","product","story","contact","checkout","order","track","coming-soon","terms","privacy","refunds","shipping"];
     const v=SITE.includes(name)?VIEWS[name]:VIEWS.notfound;
     html=v(arg);mount=v.mount;
   }
@@ -2141,7 +2199,7 @@ function route(){
   const tabOf={product:"shop",checkout:"shop",order:"track"}[parts[0]]||parts[0]||"home";
   $$("[data-tab]").forEach(a=>a.classList.toggle("active",a.dataset.tab===tabOf));
   $$("[data-nav]").forEach(a=>a.classList.toggle("active",a.dataset.nav===(parts[0]||"home")&&!a.dataset.scroll));
-  if(!erp)document.title=(parts[0]==="product"&&P(arg)?P(arg).name+" — ":parts[0]?(parts[0][0].toUpperCase()+parts[0].slice(1)).replace(/-/g," ")+" — ":"")+"Orhan Fragrance Moment";
+  if(!erp)document.title=(parts[0]==="product"&&P(arg)?P(arg).name+" — ":parts[0]?(LEGAL[parts[0]]?LEGAL[parts[0]].title:(parts[0][0].toUpperCase()+parts[0].slice(1)).replace(/-/g," "))+" — ":"")+"Orhan Fragrance Moment";
   else document.title="Orhan ERP";
 }
 document.addEventListener("click",e=>{const a=e.target.closest("[data-scroll]");if(!a)return;const id=a.dataset.scroll,el=document.getElementById(id);

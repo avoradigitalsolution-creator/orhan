@@ -131,12 +131,12 @@ VIEWS.erp_billing_new=()=>erpShell("billing","New bill","Counter sale. Stock upd
 VIEWS.erp_billing_new.mount=r=>{
   BILL={items:[],customer:{name:"",phone:""},discount:0,payment:"Cash"};
   const draw=()=>{const sub=sum(BILL.items,x=>x.qty*x.price),disc=Math.min(sub,Math.max(0,+BILL.discount||0)),tot=sub-disc;
-    $("#billPanel").innerHTML=`<h2>Bill</h2><p class="hint">Prices include 18% GST.</p>
+    $("#billPanel").innerHTML=`<h2>Bill</h2><p class="hint">${GST_ON?"Prices include 18% GST.":"Not GST registered: no GST is charged."}</p>
      <div class="row2"><div class="field"><label for="bn">Customer name</label><input id="bn" value="${esc(BILL.customer.name)}" placeholder="Walk-in customer"></div><div class="field"><label for="bp">Mobile</label><input id="bp" value="${esc(BILL.customer.phone)}" inputmode="numeric"></div></div>
      ${BILL.items.length?`<table class="tbl"><thead><tr><th>Item</th><th>Qty</th><th class="num">Amount</th><th></th></tr></thead><tbody>${BILL.items.map((x,i)=>`<tr><td>${esc(x.name)}<div class="muted-s">${money(x.price)}</div></td><td style="width:110px"><div class="qty sm"><button data-bq="${i}" data-d="-1" aria-label="Decrease">−</button><output>${x.qty}</output><button data-bq="${i}" data-d="1" aria-label="Increase">+</button></div></td><td class="num">${money(x.qty*x.price)}</td><td><button class="remove" data-brm="${i}">Remove</button></td></tr>`).join("")}</tbody></table>`:`<p class="muted-s" style="padding:30px 0;text-align:center;border:1px dashed var(--line);border-radius:8px">No items yet. Add a product from the left.</p>`}
      <div class="row2" style="margin-top:16px"><div class="field"><label for="bd">Discount (₹)</label><input id="bd" type="number" min="0" value="${BILL.discount||""}"></div>
      <div class="field"><label for="bpm">Payment</label><select id="bpm">${["Cash","UPI","Card"].map(m=>`<option ${m===BILL.payment?"selected":""}>${m}</option>`).join("")}</select></div></div>
-     <div class="inv-tot" style="max-width:none"><div class="sum-line"><span>Subtotal</span><span>${money(sub)}</span></div><div class="sum-line"><span>Discount</span><span>− ${money(disc)}</span></div><div class="sum-line"><span>GST included</span><span>${money(tot-tot/1.18)}</span></div><div class="sum-line total"><span>Total</span><span>${money(tot)}</span></div></div>
+     <div class="inv-tot" style="max-width:none"><div class="sum-line"><span>Subtotal</span><span>${money(sub)}</span></div><div class="sum-line"><span>Discount</span><span>− ${money(disc)}</span></div>${GST_ON?`<div class="sum-line"><span>GST included</span><span>${money(tot-tot/1.18)}</span></div>`:""}<div class="sum-line total"><span>Total</span><span>${money(tot)}</span></div></div>
      <button class="btn block" id="bsave" style="margin-top:16px" ${BILL.items.length?"":"disabled"}>Save and print bill</button>`;
     $("#bn").oninput=e=>BILL.customer.name=e.target.value;$("#bp").oninput=e=>BILL.customer.phone=e.target.value;
     $("#bd").onchange=e=>{BILL.discount=+e.target.value||0;draw()};$("#bpm").onchange=e=>BILL.payment=e.target.value;
@@ -154,11 +154,11 @@ VIEWS.erp_billing_new.mount=r=>{
 VIEWS.erp_invoice=(no)=>{const i=DB.invoices.find(x=>x.no===no);if(!i)return erpShell("billing","Invoice not found","","",`<p>No invoice ${esc(no)}. <a class="link" href="#/erp/billing">Back to billing</a></p>`);
   const sub=sum(i.items,x=>x.qty*x.price);
   return erpShell("billing","Invoice "+i.no,i.void?"Voided: the linked order was cancelled.":"",`<a class="btn ghost" href="#/erp/billing">Back</a><button class="btn" onclick="print()">Print</button>`,`
-  <div class="inv-paper"><div class="inv-head"><div><span class="mark-word"></span><p class="muted-s" style="margin:6px 0 0">${esc(CFG.invoiceLine||"Orhan Fragrance Moment · GSTIN to be added")}</p></div><div style="text-align:right"><h2 style="font-size:26px">Tax invoice</h2><p class="muted-s" style="margin:4px 0 0">${i.no}<br>${dtstr(i.date)}</p></div></div>
+  <div class="inv-paper"><div class="inv-head"><div><span class="mark-word"></span><p class="muted-s" style="margin:6px 0 0">${esc(CFG.invoiceLine||BIZ.brand)}${BIZ.phone?`<br>${esc(BIZ.phone)}`:""}${GST_ON?`<br>GSTIN ${esc(CFG.gstin)}`:""}</p></div><div style="text-align:right"><h2 style="font-size:26px">${GST_ON?"Tax invoice":"Invoice"}</h2><p class="muted-s" style="margin:4px 0 0">${i.no}<br>${dtstr(i.date)}</p></div></div>
    <div class="inv-meta"><div><h4>Billed to</h4>${esc(i.customer.name)}<br>${esc(i.customer.phone||"")}</div><div><h4>Details</h4>${i.channel} sale · ${i.payment}${i.orderId?`<br>Order <a class="rowlink" href="#/erp/order/${i.orderId}">${i.orderId}</a>`:""}</div></div>
    <table class="tbl"><thead><tr><th>Item</th><th class="num">Qty</th><th class="num">Rate</th><th class="num">Amount</th></tr></thead><tbody>${i.items.map(x=>`<tr><td>${esc(x.name)} parfum, 50 ml</td><td class="num">${x.qty}</td><td class="num">${money(x.price)}</td><td class="num">${money(x.qty*x.price)}</td></tr>`).join("")}</tbody></table>
    <div class="inv-tot"><div class="sum-line"><span>Subtotal</span><span>${money(sub)}</span></div>${i.discount?`<div class="sum-line"><span>Discount</span><span>− ${money(i.discount)}</span></div>`:""}
-   <div class="sum-line"><span>Taxable value</span><span>${money(i.total/1.18)}</span></div><div class="sum-line"><span>CGST 9%</span><span>${money(i.total/1.18*.09)}</span></div><div class="sum-line"><span>SGST 9%</span><span>${money(i.total/1.18*.09)}</span></div>
+   ${GST_ON?`<div class="sum-line"><span>Taxable value</span><span>${money(i.total/1.18)}</span></div><div class="sum-line"><span>CGST 9%</span><span>${money(i.total/1.18*.09)}</span></div><div class="sum-line"><span>SGST 9%</span><span>${money(i.total/1.18*.09)}</span></div>`:""}
    <div class="sum-line total"><span>Total</span><span>${money(i.total)}</span></div></div>
    <p class="muted-s" style="margin-top:30px">Thank you for choosing Orhan. Scents that stay, memories that last.</p></div>`)};
 VIEWS.erp_invoice.mount=()=>{if(location.hash.includes("print=1"))setTimeout(()=>print(),400)};
@@ -270,24 +270,24 @@ VIEWS.erp_reports.mount=r=>{
     $("#rf").value=dayKey(from);$("#rt").value=dayKey(to);draw()};
   const draw=()=>{
     const inv=liveInv().filter(i=>inRange(i.date,from,to)),ex=DB.expenses.filter(e=>inRange(e.date,from,to));
-    const rev=sum(inv,i=>i.total),cg=sum(inv,cogs),gst=rev-rev/1.18,exp=sum(ex,e=>e.amount),net=rev/1.18-cg-exp;
-    const prodRows=DB.products.map(p=>{const lines=inv.flatMap(i=>i.items.filter(x=>x.id===p.id));const units=sum(lines,x=>x.qty),rv=sum(lines,x=>x.qty*x.price);return {p,units,rv,margin:rv/1.18-units*p.cost}}).sort((a,b)=>b.rv-a.rv);
+    const rev=sum(inv,i=>i.total),cg=sum(inv,cogs),gst=rev-exTax(rev),exp=sum(ex,e=>e.amount),net=exTax(rev)-cg-exp;
+    const prodRows=DB.products.map(p=>{const lines=inv.flatMap(i=>i.items.filter(x=>x.id===p.id));const units=sum(lines,x=>x.qty),rv=sum(lines,x=>x.qty*x.price);return {p,units,rv,margin:exTax(rv)-units*p.cost}}).sort((a,b)=>b.rv-a.rv);
     const ch=["Counter","Online"].map(c=>({l:c,v:sum(inv.filter(i=>i.channel===c),i=>i.total)}));
     const pay=[...new Set(["Cash","UPI","Card","COD",...inv.map(i=>i.payment)])].map(c=>({l:c,v:sum(inv.filter(i=>i.payment===c),i=>i.total)})).filter(x=>x.v);
     const days=Math.round((to-from)/864e5)+1;
     const series=days<=92?dailySeries(from,to,inv):(()=>{const out=[];let d=new Date(from.getFullYear(),from.getMonth(),1);while(d<=to){const e=new Date(d.getFullYear(),d.getMonth()+1,0,23,59);out.push({l:d.toLocaleDateString("en-IN",{month:"short"}),v:sum(inv.filter(i=>inRange(i.date,d,e)),i=>i.total)});d=new Date(d.getFullYear(),d.getMonth()+1,1)}return out})();
     $("#rbody").innerHTML=`
-     <div class="kpis"><div class="kpi"><div class="lbl">Revenue (incl. GST)</div><div class="val">${money(rev)}</div><div class="delta">${inv.length} invoices · avg ${money(inv.length?rev/inv.length:0)}</div></div>
-      <div class="kpi"><div class="lbl">GST collected</div><div class="val">${money(gst)}</div><div class="delta">CGST ${money(gst/2)} · SGST ${money(gst/2)}</div></div>
+     <div class="kpis"><div class="kpi"><div class="lbl">Revenue${GST_ON?" (incl. GST)":""}</div><div class="val">${money(rev)}</div><div class="delta">${inv.length} invoices · avg ${money(inv.length?rev/inv.length:0)}</div></div>
+      ${GST_ON?`<div class="kpi"><div class="lbl">GST collected</div><div class="val">${money(gst)}</div><div class="delta">CGST ${money(gst/2)} · SGST ${money(gst/2)}</div></div>`:`<div class="kpi"><div class="lbl">Cost of goods</div><div class="val">${money(cg)}</div><div class="delta">Not GST registered</div></div>`}
       <div class="kpi"><div class="lbl">Expenses</div><div class="val">${money(exp)}</div><div class="delta">Cost of goods ${money(cg)}</div></div>
-      <div class="kpi"><div class="lbl">Net profit</div><div class="val" style="color:${net<0?"var(--bad)":"inherit"}">${money(net)}</div><div class="delta">Revenue after GST, cost of goods and expenses</div></div></div>
+      <div class="kpi"><div class="lbl">Net profit</div><div class="val" style="color:${net<0?"var(--bad)":"inherit"}">${money(net)}</div><div class="delta">Revenue${GST_ON?" after GST,":" after"} cost of goods and expenses</div></div></div>
      <div class="panel" style="margin-bottom:16px"><h2>Revenue over the period</h2><p class="hint">${dstr(from)} to ${dstr(to)}</p>${lineChart(series)}</div>
      <div class="grid-2e"><div class="panel"><h2>Sales by channel</h2><p class="hint">Counter billing vs. website orders.</p>${barList(ch)}<h2 style="margin-top:26px">Sales by payment method</h2><p class="hint">Share of revenue.</p>${barList(pay)}</div>
       <div class="panel"><h2>Expenses by category</h2><p class="hint">${ex.length} entries.</p>${barList(EXP_CATS.map(c=>({l:c,v:sum(ex.filter(e=>e.category===c),e=>e.amount)})).filter(x=>x.v).sort((a,b)=>b.v-a.v))||""}</div></div>
-     <div class="panel" style="margin-bottom:16px"><h2>Product performance</h2><p class="hint">Margin is revenue before GST minus cost of goods.</p><div class="tbl-wrap"><table class="tbl"><thead><tr><th>Product</th><th class="num">Units</th><th class="num">Revenue</th><th class="num">Gross margin</th><th class="num">Stock left</th></tr></thead><tbody>
+     <div class="panel" style="margin-bottom:16px"><h2>Product performance</h2><p class="hint">Margin is revenue${GST_ON?" before GST":""} minus cost of goods.</p><div class="tbl-wrap"><table class="tbl"><thead><tr><th>Product</th><th class="num">Units</th><th class="num">Revenue</th><th class="num">Gross margin</th><th class="num">Stock left</th></tr></thead><tbody>
       ${prodRows.map(x=>`<tr><td>${esc(x.p.name)}</td><td class="num">${x.units}</td><td class="num">${money(x.rv)}</td><td class="num">${money(x.margin)}</td><td class="num">${x.p.stock}</td></tr>`).join("")}</tbody></table></div></div>
      <div class="panel"><h2>Profit and loss</h2><p class="hint">Summary for the selected period.</p><table class="tbl"><tbody>
-      <tr><td>Gross sales</td><td class="num">${money(rev)}</td></tr><tr><td>Less GST</td><td class="num">− ${money(gst)}</td></tr><tr><td>Net sales</td><td class="num">${money(rev-gst)}</td></tr>
+      <tr><td>Gross sales</td><td class="num">${money(rev)}</td></tr>${GST_ON?`<tr><td>Less GST</td><td class="num">− ${money(gst)}</td></tr><tr><td>Net sales</td><td class="num">${money(rev-gst)}</td></tr>`:""}
       <tr><td>Less cost of goods</td><td class="num">− ${money(cg)}</td></tr><tr><td>Gross profit</td><td class="num">${money(rev-gst-cg)}</td></tr>
       ${EXP_CATS.map(c=>{const v=sum(ex.filter(e=>e.category===c),e=>e.amount);return v?`<tr><td class="muted-s" style="padding-left:24px">${c}</td><td class="num">− ${money(v)}</td></tr>`:""}).join("")}
       <tr><td><b style="font-weight:500">Net profit</b></td><td class="num"><b style="font-weight:500">${money(net)}</b></td></tr></tbody></table></div>`;
@@ -361,7 +361,7 @@ function route(){
       const v=VIEWS[key]||VIEWS.erp_dashboard;html=v(arg);mount=(r,a)=>{erpMountCommon();v.mount&&v.mount(r,a)}}
   }else{
     const name=parts[0]||"home";arg=parts[1];
-    const SITE=["home","shop","product","story","contact","checkout","order","track","coming-soon"];
+    const SITE=["home","shop","product","story","contact","checkout","order","track","coming-soon","terms","privacy","refunds","shipping"];
     const v=SITE.includes(name)?VIEWS[name]:VIEWS.notfound;
     html=v(arg);mount=v.mount;
   }
@@ -372,7 +372,7 @@ function route(){
   const tabOf={product:"shop",checkout:"shop",order:"track"}[parts[0]]||parts[0]||"home";
   $$("[data-tab]").forEach(a=>a.classList.toggle("active",a.dataset.tab===tabOf));
   $$("[data-nav]").forEach(a=>a.classList.toggle("active",a.dataset.nav===(parts[0]||"home")&&!a.dataset.scroll));
-  if(!erp)document.title=(parts[0]==="product"&&P(arg)?P(arg).name+" — ":parts[0]?(parts[0][0].toUpperCase()+parts[0].slice(1)).replace(/-/g," ")+" — ":"")+"Orhan Fragrance Moment";
+  if(!erp)document.title=(parts[0]==="product"&&P(arg)?P(arg).name+" — ":parts[0]?(LEGAL[parts[0]]?LEGAL[parts[0]].title:(parts[0][0].toUpperCase()+parts[0].slice(1)).replace(/-/g," "))+" — ":"")+"Orhan Fragrance Moment";
   else document.title="Orhan ERP";
 }
 document.addEventListener("click",e=>{const a=e.target.closest("[data-scroll]");if(!a)return;const id=a.dataset.scroll,el=document.getElementById(id);

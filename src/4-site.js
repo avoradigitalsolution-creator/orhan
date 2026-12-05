@@ -482,7 +482,7 @@ VIEWS.product=(id)=>{
         <span class="ord"><a href="#/shop/${catOf(id)}" style="color:inherit">${esc(CATEGORIES[catOf(id)]||"")}</a> · ${esc(p.ord)} · ${esc(p.family)}</span>
         <h1>${esc(p.name)}</h1>
         <p class="fam" style="font-family:var(--display);font-size:24px;color:var(--ink);margin-bottom:26px">${esc(p.line)}</p>
-        <div class="price">${money(priceOf(id))}<small>${esc(p.conc)} · ${esc(p.size)} · GST included</small></div>
+        <div class="price">${money(priceOf(id))}<small>${esc(p.conc)} · ${esc(p.size)}${GST_ON?" · GST included":""}</small></div>
         <div class="buy-row">
           <div class="qty"><button aria-label="Decrease quantity" id="qm">−</button><output id="qv">1</output><button aria-label="Increase quantity" id="qp">+</button></div>
           <button class="btn magnetic" id="addBtn" ${st?"":"disabled"}>${st?"Add to bag":"Sold out"}</button>
@@ -543,8 +543,8 @@ VIEWS.contact=()=>`<div class="page"><section class="wrap page-hero"><h1>Contact
       <button class="btn">Send message</button>
     </form>
     <div style="display:grid;gap:30px;font-size:17px">
-      <div><h3 style="font-size:26px;margin-bottom:8px">Customer care</h3><p style="color:var(--taupe-d);margin:0">Monday to Saturday, 10 am to 7 pm<br>care@orhanfragrance.example<br>+91 00000 00000</p></div>
-      <div><h3 style="font-size:26px;margin-bottom:8px">Atelier</h3><p style="color:var(--taupe-d);margin:0">Address to be confirmed by Orhan<br>India</p></div>
+      <div><h3 style="font-size:26px;margin-bottom:8px">Customer care</h3><p style="color:var(--taupe-d);margin:0">${esc(BIZ.hours)}${BIZ.email?`<br><a class="link" href="mailto:${esc(BIZ.email)}">${esc(BIZ.email)}</a>`:""}${BIZ.phone?`<br><a class="link" href="tel:${esc(BIZ.phone.replace(/\s/g,""))}">${esc(BIZ.phone)}</a>`:""}</p></div>
+      <div><h3 style="font-size:26px;margin-bottom:8px">Registered address</h3><p style="color:var(--taupe-d);margin:0">${BIZ.legalName?esc(BIZ.legalName)+"<br>":""}${esc(BIZ.address||"India")}</p></div>
       <div><h3 style="font-size:26px;margin-bottom:8px">Order already placed?</h3><p style="color:var(--taupe-d)">See where it is with your order number.</p><a class="btn ghost sm" href="#/track">Track your order</a></div>
     </div></div></section></div>`;
 VIEWS.contact.mount=()=>{$("#contactForm").onsubmit=async e=>{e.preventDefault();if(!validate(e.target))return;
@@ -574,11 +574,12 @@ VIEWS.checkout=()=>{
       <label class="pay-opt"><input type="radio" name="pay" value="Card"><span>Credit or debit card<small>Visa, Mastercard, RuPay</small></span></label>
       <label class="pay-opt"><input type="radio" name="pay" value="COD"><span>Cash on delivery<small>Pay when your order arrives</small></span></label></div>
       <p class="muted-s" style="margin-bottom:22px">UPI and card payments open Cashfree's secure payment window.</p>
-      <button class="btn block" id="placeBtn">Place order · ${money(cartTotal())}</button></section>
+      <button class="btn block" id="placeBtn">Place order · ${money(cartTotal())}</button>
+      <p class="muted-s" style="margin-top:14px;text-align:center">By placing this order you agree to our <a class="link" href="#/terms">terms</a>, <a class="link" href="#/shipping">shipping</a> and <a class="link" href="#/refunds">refund policy</a>.</p></section>
   </form>
   <aside class="summary"><h2 style="font-size:28px;margin-bottom:12px">Order summary</h2>
     ${CART.map(x=>{const p=P(x.id);return `<div class="mini-item"><span class="thumb" style="background:linear-gradient(${p.bg[0]},${p.bg[1]})">${thumbSVG(p)}</span><span><b>${esc(p.name)}</b><small>${x.qty} × ${money(priceOf(p.id))}</small></span><span>${money(priceOf(p.id)*x.qty)}</span></div>`}).join("")}
-    <div style="margin-top:14px"><div class="sum-line"><span>Subtotal</span><span>${money(cartTotal())}</span></div><div class="sum-line"><span>Shipping</span><span>Free</span></div><div class="sum-line"><span>GST (included)</span><span>${money(cartTotal()-cartTotal()/1.18)}</span></div>
+    <div style="margin-top:14px"><div class="sum-line"><span>Subtotal</span><span>${money(cartTotal())}</span></div><div class="sum-line"><span>Shipping</span><span>Free</span></div>${GST_ON?`<div class="sum-line"><span>GST (included)</span><span>${money(cartTotal()-cartTotal()/1.18)}</span></div>`:""}
     <div class="sum-line total"><span>Total</span><span>${money(cartTotal())}</span></div></div></aside></div></section></div>`;
 };
 VIEWS.checkout.mount=()=>{const f=$("#coForm");if(!f)return;f.onsubmit=async e=>{e.preventDefault();if(!validate(f))return;
@@ -626,4 +627,51 @@ VIEWS.track=(id,missing)=>`<div class="page"><section class="wrap page-hero" sty
   ${missing?`<p style="color:var(--bad);margin-top:16px">We couldn't find order ${esc(id)} with that mobile number. Check both and try again.</p>`:""}</section></div>`;
 VIEWS.track.mount=()=>{$("#trackForm").onsubmit=e=>{e.preventDefault();if(!validate(e.target))return;const v=$("#tid").value.trim().toUpperCase(),ph=$("#tph").value.trim();
   if(v){sessionStorage.setItem("orhan.trackPhone",ph);const m=myOrders();if(m[v]&&m[v]!==ph){delete m[v];try{localStorage.setItem(MYORD_KEY,JSON.stringify(m))}catch(err){}}location.hash="#/order/"+v}}};
+/* ---------------- legal pages (needed for payment gateway approval) ----------------
+   Business details come from config.js (business: {...}) so they can be changed without a rebuild. */
+const BIZ=Object.assign({brand:"Orhan Fragrance Moment",legalName:"",type:"Sole proprietorship",address:"",email:"",phone:"",hours:"Monday to Saturday, 10 am to 7 pm",jurisdiction:"Thrissur, Kerala"},CFG.business||{});
+const GST_ON=!!CFG.gstin; /* empty gstin = not GST registered: no GST is charged or shown */
+const exTax=v=>GST_ON?v/1.18:v;
+const bizContact=()=>[BIZ.email&&`Email: <a class="link" href="mailto:${esc(BIZ.email)}">${esc(BIZ.email)}</a>`,BIZ.phone&&`Phone / WhatsApp: <a class="link" href="tel:${esc(BIZ.phone.replace(/\s/g,""))}">${esc(BIZ.phone)}</a>`,BIZ.address&&`Address: ${esc(BIZ.address)}`].filter(Boolean).join("<br>");
+const bizOwner=()=>`${esc(BIZ.brand)} is a brand ${BIZ.legalName?`owned and operated by <b>${esc(BIZ.legalName)}</b> (${esc(BIZ.type)})`:"operated as a sole proprietorship"}${BIZ.address?`, ${esc(BIZ.address)}`:""}`;
+const LEGAL_UPDATED="5 December 2026";
+const LEGAL={
+ terms:{title:"Terms and conditions",intro:"These terms apply to every purchase made on this website.",body:()=>`
+  <h2>About us</h2><p>${bizOwner()}. In these terms “we”, “us” and “Orhan” mean ${esc(BIZ.legalName||BIZ.brand)}, and “you” means the person using the website or placing an order.</p>
+  <h2>Using this website</h2><p>By browsing this website or placing an order you agree to these terms, our <a class="link" href="#/privacy">privacy policy</a>, <a class="link" href="#/shipping">shipping policy</a> and <a class="link" href="#/refunds">refund and cancellation policy</a>. You must be 18 or older, or have a parent's or guardian's consent, to place an order.</p>
+  <h2>Products</h2><p>We sell perfumes (eau de parfum and extrait) made in small batches. We describe each product and its notes as accurately as we can. Fragrance is personal and can smell slightly different on different skin, and bottle colours on screen may vary a little from the real product. Our perfumes are for external use only. Do a patch test if you have sensitive skin, and stop using a product if it causes irritation.</p>
+  <h2>Prices and payment</h2><p>All prices are in Indian Rupees (₹) and are the final price you pay. ${GST_ON?`Prices include GST (GSTIN ${esc(CFG.gstin)}).`:"We are not registered under GST, so no GST is charged or added to any order."} Shipping within India is free. We may change prices at any time, but the price shown when you place your order is the price you pay.</p>
+  <p>You can pay online by UPI, debit or credit card, net banking or wallet through our payment partner <b>Cashfree Payments</b>, or by cash on delivery where available. Online payments are processed on Cashfree's secure pages; we never see or store your card, UPI PIN or bank login details.</p>
+  <h2>Orders</h2><p>Your order is confirmed when you receive an order number on screen. For online payment, the order is confirmed only after the payment succeeds. We may cancel an order if a product is out of stock, the price shown was clearly wrong, the address cannot be served, or we suspect fraud. If we cancel an order you have paid for, we refund the full amount as described in our <a class="link" href="#/refunds">refund policy</a>.</p>
+  <h2>Delivery, returns and refunds</h2><p>Delivery is covered by our <a class="link" href="#/shipping">shipping policy</a>. Cancellations, replacements and refunds are covered by our <a class="link" href="#/refunds">refund and cancellation policy</a>.</p>
+  <h2>Intellectual property</h2><p>The Orhan name, logo, bottle designs, photographs and text on this website belong to us. You may not copy or use them commercially without our written permission.</p>
+  <h2>Limitation of liability</h2><p>To the extent the law allows, our liability for any order is limited to the amount you paid for it. We are not responsible for delays or failures caused by events outside our control, such as courier disruptions, natural events or network outages.</p>
+  <h2>Governing law</h2><p>These terms are governed by the laws of India. Any dispute is subject to the courts at ${esc(BIZ.jurisdiction)}.</p>
+  <h2>Changes</h2><p>We may update these terms. The version on this page at the time of your order applies to that order.</p>`},
+ privacy:{title:"Privacy policy",intro:"How we collect, use and protect your personal information.",body:()=>`
+  <h2>Who we are</h2><p>${bizOwner()}. This policy explains what we do with the information you give us on this website.</p>
+  <h2>What we collect</h2><ul><li><b>Order details:</b> your name, mobile number, email address and delivery address.</li><li><b>Messages:</b> what you write to us through the contact form.</li><li><b>Payment status:</b> for online payments, Cashfree tells us whether a payment succeeded, its reference number and the method used (for example UPI or card). We never receive your card number, CVV, UPI PIN or bank password.</li><li><b>On your device:</b> your shopping bag and recent order numbers are saved in your browser's local storage so they survive a page reload. We do not use advertising or tracking cookies.</li></ul>
+  <h2>How we use it</h2><p>Only to process and deliver your order, to send updates about it, to answer your messages, to handle returns and refunds, and to keep the accounts and records the law requires. We do not sell or rent your information, and we do not send marketing messages unless you subscribe.</p>
+  <h2>Who we share it with</h2><ul><li><b>Cashfree Payments</b>, to process online payments.</li><li><b>Courier partners</b>, who receive your name, phone number and address to deliver your order.</li><li><b>Our hosting and database providers</b> (Netlify and Supabase), who store the data for us securely.</li><li>Government authorities, only when the law requires it.</li></ul>
+  <h2>How we protect it</h2><p>The website uses HTTPS encryption. Order data is stored in a secured database that only our authorised staff can open, using individual logins.</p>
+  <h2>How long we keep it</h2><p>We keep order records for as long as the law requires for accounting and tax purposes (generally 8 years), and contact messages for up to 2 years.</p>
+  <h2>Your rights</h2><p>You can ask us to show, correct or delete your personal information, except where we must keep it by law. Write to us using the details below.</p>
+  <h2>Grievance officer</h2><p>${esc(BIZ.legalName||BIZ.brand)}<br>${bizContact()}<br>We reply within 7 working days.</p>`},
+ refunds:{title:"Refund and cancellation policy",intro:"Our perfumes are personal-care products, so we follow these rules for cancellations, replacements and refunds.",body:()=>`
+  <h2>Cancelling an order</h2><ul><li><b>Before dispatch:</b> you can cancel any order free of charge. Contact us with your order number and mobile number. If you paid online, we refund the full amount.</li><li><b>After dispatch:</b> the order can no longer be cancelled. For cash on delivery orders, you may refuse the parcel at delivery.</li><li><b>Unpaid online orders:</b> if an online payment is not completed within 30 minutes, the order is cancelled automatically and nothing is charged.</li></ul>
+  <h2>Returns</h2><p>For hygiene reasons we cannot accept returns of perfumes that have been opened, sprayed or had their seal removed, or returns because you did not like the scent.</p>
+  <h2>Damaged, leaking or wrong items</h2><p>If your parcel arrives damaged, the bottle is leaking or broken, or you received the wrong product, tell us within <b>48 hours of delivery</b> with your order number and photos or an unboxing video. After checking, we will send a <b>free replacement</b>, or a <b>full refund</b> if a replacement is not available. You do not pay for the return shipping.</p>
+  <h2>How refunds are paid</h2><ul><li><b>Online payments:</b> refunded to the same UPI, card, bank account or wallet you paid with.</li><li><b>Cash on delivery:</b> refunded by UPI or bank transfer to an account you give us.</li><li>We start an approved refund within <b>2 working days</b>. The money normally reaches your account within <b>5 to 7 working days</b>, depending on your bank.</li><li>If a payment was deducted but your order was not confirmed, the amount is refunded automatically within 5 to 7 working days.</li></ul>
+  <h2>Contact for cancellations and refunds</h2><p>${bizContact()}<br>${esc(BIZ.hours)}</p>`},
+ shipping:{title:"Shipping and delivery policy",intro:"Free shipping on every order across India.",body:()=>`
+  <h2>Where we deliver</h2><p>We deliver to addresses across India through trusted courier partners. We do not ship outside India at present.</p>
+  <h2>Shipping charges</h2><p>Shipping is <b>free</b> on all orders. No extra delivery charge is added at checkout.</p>
+  <h2>Delivery time</h2><ul><li>Orders are packed and dispatched within <b>1 to 2 working days</b> of confirmation (payment success for online orders).</li><li>Delivery normally takes <b>3 to 7 working days</b> after dispatch, depending on your location. Remote areas may take longer.</li><li>Orders are not dispatched on Sundays and public holidays.</li></ul>
+  <h2>Tracking your order</h2><p>You can see the status of your order at any time on the <a class="link" href="#/track">Track order</a> page using your order number and mobile number. Once shipped, we share the courier tracking details by SMS, WhatsApp or email.</p>
+  <h2>Delivery problems</h2><p>Please check that your address, PIN code and mobile number are correct when ordering. If a parcel is returned because the address was wrong or nobody was available after repeated attempts, we will contact you to arrange re-delivery. If your parcel arrives damaged, see our <a class="link" href="#/refunds">refund and cancellation policy</a>.</p>
+  <h2>Contact</h2><p>${bizContact()}<br>${esc(BIZ.hours)}</p>`}
+};
+const legalView=k=>()=>{const L=LEGAL[k];return `<div class="page legal"><section class="wrap page-hero" style="max-width:900px;margin-inline:auto"><h1>${L.title}</h1><p>${L.intro}</p><p class="muted-s" style="margin-top:10px">Last updated ${LEGAL_UPDATED}</p></section>
+  <section class="wrap legal-body">${L.body()}<nav class="legal-links">${Object.keys(LEGAL).filter(x=>x!==k).map(x=>`<a class="btn ghost sm" href="#/${x}">${LEGAL[x].title}</a>`).join("")}</nav></section></div>`};
+VIEWS.terms=legalView("terms");VIEWS.privacy=legalView("privacy");VIEWS.refunds=legalView("refunds");VIEWS.shipping=legalView("shipping");
 VIEWS.notfound=()=>`<div class="page"><section class="wrap page-hero"><h1>Page not found</h1><p>This page doesn't exist. Head back to the collection.</p><a class="btn" href="#/shop" style="margin-top:30px">Go to the shop</a></section></div>`;
